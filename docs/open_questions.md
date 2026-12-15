@@ -1,4 +1,6 @@
-# Open Questions
+> **Breadcrumbs:** [Knowledge base](README.md) / Open questions
+
+# Open questions
 
 Questions found in the generated Movu-Mechelen project. These are decisions or validations that the current code leaves open; ordinary `unknown` HTTP/status values are not included.
 
@@ -149,3 +151,7 @@ Questions found in the generated Movu-Mechelen project. These are decisions or v
     - The running generation tag is made positive during a run and negative at shutdown; the next start uses its absolute value plus one. An unreadable value resets to 1.
     - Confirm that wrap/diagnostic behavior and cross-project namespace behavior are accepted for operation.
     - Evidence: `ignition/script-python/movulift/runtime/lifecycle/code.py:15`.
+
+---
+
+Previous: [Support concerns](support_concerns.md) · Home: [Knowledge base](README.md)

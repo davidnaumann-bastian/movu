@@ -1,4 +1,6 @@
-# Support Concerns and Expected Gateway Access
+> **Breadcrumbs:** [Knowledge base](README.md) / Support concerns
+
+# Support concerns and expected gateway access
 
 ## Overall judgment
 
@@ -26,11 +28,11 @@ This is a code-based judgment, not a measured service-frequency estimate. The re
 ## Why routine gateway access should be limited
 
 1. **The control and worker timers are autonomous.**
-   - Both [MovuControl](mike/ignition/projects/Movu-Mechelen/ignition/timer/MovuControl/resource.json) and [MovuWorker_Main](mike/ignition/projects/Movu-Mechelen/ignition/timer/MovuWorker_Main/resource.json) are enabled, dedicated, fixed-delay 100 ms gateway timers.
+   - Both [MovuControl](../movu/ignition/projects/Movu-Mechelen/ignition/timer/MovuControl/resource.json) and [MovuWorker_Main](../movu/ignition/projects/Movu-Mechelen/ignition/timer/MovuWorker_Main/resource.json) are enabled, dedicated, fixed-delay 100 ms gateway timers.
    - Timer and startup/shutdown wrappers catch errors and log them, allowing later timer ticks to continue.
 
 2. **Existing configuration is re-read frequently.**
-   - `runtime.control.read_config()` reads the `Movu/Config/**` tag values during each control tick.
+   - `runtime.control.read_config()` reads the `Movu-Mechelen/Config/**` tag values during each control tick.
    - Valid value changes can therefore become effective within roughly the next timer cycle.
    - The configuration is revalidated on every tick and the runtime fails closed while it is invalid.
 
@@ -45,7 +47,7 @@ This is a code-based judgment, not a measured service-frequency estimate. The re
    - Once code 9056 is reached, the lift remains in a held error state until an operator reset. A gateway connection is not part of that recovery path.
 
 5. **Diagnostics are mirrored outside the Python implementation.**
-   - `Movu/Run/ConfigValid` and `Movu/Run/ConfigErrors` expose configuration health.
+   - `Movu-Mechelen/Run/ConfigValid` and `Movu-Mechelen/Run/ConfigErrors` expose configuration health.
    - Alarm, request, channel-health, sequence, status, and event tags are written for operational inspection.
    - Area event journals retain the newest 200 rows, with a dropped-event counter.
 
@@ -87,8 +89,8 @@ The logger is `Movu-Mechelen`, and lines are capped at 1,000 characters. Per-are
 
 Invalid configuration is intentionally global-fail-closed for this project. When any validated problem exists, control returns after publishing the configuration result and the worker also stops. This makes the following tags the first support triage targets:
 
-- `Movu/Run/ConfigValid`
-- `Movu/Run/ConfigErrors`
+- `Movu-Mechelen/Run/ConfigValid`
+- `Movu-Mechelen/Run/ConfigErrors`
 
 If operational monitoring does not expose these tags and the journal, a support engineer will need gateway/Designer access to restore service.
 
@@ -129,3 +131,7 @@ The Python source contains about 110 `ARCHITECT-REVIEW`, `UNVERIFIED`, or simila
 ## Bottom line
 
 For a correctly configured and stable installation, a support engineer should only occasionally need the gateway: primarily for planned changes and persistent faults. A 9056 validation limit, normal communication retry, or lift error is intended to be recovered through the PLC/HMI without gateway access. The highest risk of frequent early-life access comes from configuration/topology work, benchmark items not yet proven in production, and failures whose detailed evidence is only in the gateway logger.
+
+---
+
+Previous: [Troubleshooting](TROUBLESHOOTING.md) · Next: [Open questions](open_questions.md)

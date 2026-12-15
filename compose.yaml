@@ -11,8 +11,8 @@ services:
       - "9000:8088"
       - "9001:8043"
     volumes:
-      - ./mike/ignition/config:/usr/local/bin/ignition/data/config
-      - ./mike/ignition/projects:/usr/local/bin/ignition/data/projects
+      - ./movu/ignition/config:/usr/local/bin/ignition/data/config
+      - ./movu/ignition/projects:/usr/local/bin/ignition/data/projects
     command: ["-n", "ignition"]
     restart: unless-stopped
   movu-mockoon:

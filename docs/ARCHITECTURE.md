@@ -1,4 +1,6 @@
-# Movu-Mechelen Architecture
+> **Breadcrumbs:** [Knowledge base](README.md) / Architecture overview
+
+# Movu-Mechelen architecture
 
 ## Purpose and scope
 
@@ -584,4 +586,8 @@ For a control tick, unreadable inputs are represented as `None` and core logic t
 | `io.tagio` | Ignition tag I/O, browsing, globals, and datasets |
 | `io.http` | Reusable bounded HTTP clients and response transport |
 | `io.clock` / `io.log` | Wall clock and boundary-aware logging |
+
+---
+
+Previous: [Repository map](REPOSITORY_MAP.md) · Next: [Configuration](CONFIGURATION.md)
 
