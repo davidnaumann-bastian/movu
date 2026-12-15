@@ -913,6 +913,9 @@ def run():
     generation = movulift.runtime.lifecycle.running_generation()
     if generation is None:
         return  # Startup has not finished, Shutdown ran, or the JVM restarted (globals empty)
+    # Bench-only PLC mock reset is also accepted here because it must affect the
+    # gateway timer's retained leg state, not a Designer Script Console scope.
+    movulift.runtime.plcmock.reset_if_requested_from_plc()
     agrees, start_id = _read_run_tags(generation)
     if not agrees:
         return

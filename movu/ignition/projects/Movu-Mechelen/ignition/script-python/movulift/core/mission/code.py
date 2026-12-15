@@ -3,9 +3,9 @@ movulift.core.mission: check a mission received from the service, and work out w
 
 Target: Ignition 8.3 (bench 8.3.11), gateway scope, Jython 2.7. Project Movu, tag provider default.
 Design: DS-IGN-03 section 2 (core.mission) and section 5; Set A reference/mission-validation.md (check order, codes) and
-        reference/positions.md (name grammar, decode). Carried over from the PLC build (MovuLift, read-only):
-        ValidateMission.st (structural checks 9102-9109), PosFromString.st (destination decode 9120-9126),
-        MissionGuard.st (guards 9073-9079, 9090-9097). Codes and texts: MovuLift error_map.json and movugen.py ETXT_ literals.
+	reference/positions.md (name grammar, decode). Carried over from the PLC build (MovuLift, read-only):
+	ValidateMission.st (structural checks 9102-9109), PosFromString.st (destination decode 9120-9126),
+	MissionGuard.st (guards 9073-9079, 9090-9097). Codes and texts: MovuLift error_map.json and movugen.py ETXT_ literals.
 Used by: movulift.core.legs (Validate step).
 Tags read/written: none (pure logic). The caller reads tags and passes plain dicts.
 
@@ -23,6 +23,8 @@ the pickup-leg target check of the intended delivery position (9073 for pickup),
 # Leg kinds (Mission/Owner text values, DS-IGN-03 section 6).
 LEG_PICKUP = "pickup"
 LEG_DELIVER = "deliver"
+
+logger = system.util.getLogger("movuign")
 
 # Error codes (MovuLift error_map.json keys in the comment).
 ERROR_MISSION_ID_VALUE = 9102  # VMISSIONID: missionId is not an integer above 0 within int64
@@ -110,10 +112,10 @@ def _is_text(value):
     Tell whether value is a text string (str, or unicode in Jython 2.7).
 
     Args:
-        value (object): anything.
+	value (object): anything.
 
     Returns:
-        bool.
+	bool.
 
     Side effects: none.  Tags written: none.
     Errors: none.
@@ -127,20 +129,20 @@ def _is_digits(text):
     Tell whether text is non-empty and holds only the ASCII digits 0-9.
 
     Args:
-        text (str): the text.
+	text (str): the text.
 
     Returns:
-        bool. (str.isdigit is not used: it accepts digits of other scripts.)
+	bool. (str.isdigit is not used: it accepts digits of other scripts.)
 
     Side effects: none.  Tags written: none.
     Errors: none.
     Design: DS-13 rule N3 (numbers are ASCII digits).
     """
     if len(text) == 0:
-        return False
+	return False
     for character in text:
-        if character < "0" or character > "9":
-            return False
+	if character < "0" or character > "9":
+	    return False
     return True
 
 
@@ -149,10 +151,10 @@ def _refusal(code):
     Build the (ok, code, text) result of a failed check.
 
     Args:
-        code (int): a code of ERROR_TEXTS.
+	code (int): a code of ERROR_TEXTS.
 
     Returns:
-        tuple (False, code, "<code>: <text>").
+	tuple (False, code, "<code>: <text>").
 
     Side effects: none.  Tags written: none.
     Errors: none.
@@ -166,10 +168,10 @@ def _check_structure(mission_fields):
     Run the structural checks 9109/9102, 9105, 9106, 9107 on the mission as received.
 
     Args:
-        mission_fields (dict): MissionId (text), Destination (text), HandlingType (int), Truncated (bool, optional).
+	mission_fields (dict): MissionId (text), Destination (text), HandlingType (int), Truncated (bool, optional).
 
     Returns:
-        int: 0 when all pass, else the code of the first failing check.
+	int: 0 when all pass, else the code of the first failing check.
 
     Side effects: none.  Tags written: none.
     Errors: none.
@@ -177,20 +179,20 @@ def _check_structure(mission_fields):
     """
     mission_id = mission_fields.get("MissionId")
     if _is_text(mission_id) and 1 <= len(mission_id) <= movulift.core.routes.LIMITS["mission_text"]:
-        # Above 0 and within int64: stricter than the service's "not 0" (error_map 9102).
-        checked_id = movulift.core.jtext.int64_text(mission_id)
-        if checked_id is None or int(checked_id) <= 0:
-            return ERROR_MISSION_ID_VALUE
+	# Above 0 and within int64: stricter than the service's "not 0" (error_map 9102).
+	checked_id = movulift.core.jtext.int64_text(mission_id)
+	if checked_id is None or int(checked_id) <= 0:
+	    return ERROR_MISSION_ID_VALUE
     else:
-        return ERROR_MISSION_ID_FIT
+	return ERROR_MISSION_ID_FIT
     destination = mission_fields.get("Destination")
     if not _is_text(destination) or len(destination) == 0:
-        return ERROR_DESTINATION_EMPTY
+	return ERROR_DESTINATION_EMPTY
     if mission_fields.get("Truncated"):
-        return ERROR_TEXT_TRUNCATED
+	return ERROR_TEXT_TRUNCATED
     handling_type = mission_fields.get("HandlingType")
     if isinstance(handling_type, bool) or handling_type not in (1, 2, 3):
-        return ERROR_HANDLING_TYPE
+	return ERROR_HANDLING_TYPE
     return 0
 
 
@@ -199,11 +201,11 @@ def _find_kind(destination):
     Find the KIND code of a destination name, from the right end of the text.
 
     Args:
-        destination (str): the destination, 7 or more characters.
+	destination (str): the destination, 7 or more characters.
 
     Returns:
-        tuple (kind_code, kind_start_index, error_code): exactly one kind must match its code at its distance from the end
-        with digits where digits belong. error 9124 when no kind matches but a code matched with a non-digit; else 9120.
+	tuple (kind_code, kind_start_index, error_code): exactly one kind must match its code at its distance from the end
+	with digits where digits belong. error 9124 when no kind matches but a code matched with a non-digit; else 9120.
 
     Side effects: none.  Tags written: none.
     Errors: none.
@@ -214,23 +216,23 @@ def _find_kind(destination):
     found_start = 0
     saw_bad_digit = False
     for kind_code, tail_length, digit_count in KIND_TAILS:
-        kind_start = len(destination) - tail_length - SEGMENT_LENGTH
-        # PosFromString.st: the position must lie after the first character (a zone needs room).
-        if kind_start < 1:
-            continue
-        if destination[kind_start:kind_start + SEGMENT_LENGTH] != kind_code:
-            continue
-        digit_part = destination[len(destination) - digit_count:] if digit_count > 0 else "0"
-        if _is_digits(digit_part):
-            candidate_count = candidate_count + 1
-            found_kind = kind_code
-            found_start = kind_start
-        else:
-            saw_bad_digit = True
+	kind_start = len(destination) - tail_length - SEGMENT_LENGTH
+	# PosFromString.st: the position must lie after the first character (a zone needs room).
+	if kind_start < 1:
+	    continue
+	if destination[kind_start:kind_start + SEGMENT_LENGTH] != kind_code:
+	    continue
+	digit_part = destination[len(destination) - digit_count:] if digit_count > 0 else "0"
+	if _is_digits(digit_part):
+	    candidate_count = candidate_count + 1
+	    found_kind = kind_code
+	    found_start = kind_start
+	else:
+	    saw_bad_digit = True
     if candidate_count == 1:
-        return found_kind, found_start, 0
+	return found_kind, found_start, 0
     if candidate_count == 0 and saw_bad_digit:
-        return "", 0, ERROR_DESTINATION_DIGIT
+	return "", 0, ERROR_DESTINATION_DIGIT
     return "", 0, ERROR_DESTINATION_KIND
 
 
@@ -239,52 +241,53 @@ def decode_destination(destination, lift_identifier, positions):
     Decode a mission destination as a lift position of this lift.
 
     Args:
-        destination (str): the destination text as received.
-        lift_identifier (str): this lift's 12 character identifier (ZONE AREA LFT LIFTID).
-        positions (list): the area's configured positions, each a dict with Name (full 18 character name) and Enabled (bool).
+	destination (str): the destination text as received.
+	lift_identifier (str): this lift's 12 character identifier (ZONE AREA LFT LIFTID).
+	positions (list): the area's configured positions, each a dict with Name (full 18 character name) and Enabled (bool).
 
     Returns:
-        tuple (decoded, error_code). decoded is a dict Kind (1 = lift P&D), Level, Pos, LiftId (3 characters), PosIdx
-        (index into positions) or None on error. error_code is 0 or one of 9120, 9121, 9122, 9124, 9126.
+	tuple (decoded, error_code). decoded is a dict Kind (1 = lift P&D), Level, Pos, LiftId (3 characters), PosIdx
+	(index into positions) or None on error. error_code is 0 or one of 9120, 9121, 9122, 9124, 9126.
 
     Side effects: none.  Tags written: none.
     Errors: none (bad input is a returned code).
     Design: PosFromString.st with Cfg_CheckIdentity (DS-14 section 6). ARCHITECT-REVIEW: (a) the slot is found by comparing
-            the full name with the configured Name (DS-IGN-03 D11: positions carry their full names), not by level and
-            number; (b) a destination of a kind other than lift P&D is 9122 (the PLC build decoded it and let it pass).
+	    the full name with the configured Name (DS-IGN-03 D11: positions carry their full names), not by level and
+	    number; (b) a destination of a kind other than lift P&D is 9122 (the PLC build decoded it and let it pass).
     """
+    logger.info("LOOK HERE: {} {}".format(destination, lift_identifier)) 
     if not _is_text(destination) or len(destination) < MIN_NAME_LENGTH or len(destination) > movulift.core.routes.LIMITS["mission_text"]:
-        return None, ERROR_DESTINATION_LENGTH
+	return None, ERROR_DESTINATION_LENGTH
     kind_code, kind_start, kind_error = _find_kind(destination)
     if kind_error != 0:
-        return None, kind_error
+	return None, kind_error
     # The zone is everything before the 3 character AREA; its length must be the configured zone length.
     if kind_start - SEGMENT_LENGTH != ZONE_LENGTH:
-        return None, ERROR_DESTINATION_LENGTH
+	return None, ERROR_DESTINATION_LENGTH
     if kind_code != KIND_LIFT_POSITION:
-        return None, ERROR_DESTINATION_RANGE
+	return None, ERROR_DESTINATION_RANGE
     # Tail of a lift P&D name: LIFTID(3) LEVEL(3) POS(3 digits); the _find_kind check made LEVEL and POS digits.
     lift_part = destination[kind_start + SEGMENT_LENGTH:kind_start + 2 * SEGMENT_LENGTH]
     level_number = int(destination[kind_start + 2 * SEGMENT_LENGTH:kind_start + 3 * SEGMENT_LENGTH])
     position_number = int(destination[kind_start + 3 * SEGMENT_LENGTH:])
     if position_number < 1:
-        # PosFromString.st STEP 4: POS 000 is out of range (LEVEL 000 is allowed).
-        return None, ERROR_DESTINATION_RANGE
+	# PosFromString.st STEP 4: POS 000 is out of range (LEVEL 000 is allowed).
+	return None, ERROR_DESTINATION_RANGE
     zone_and_area = destination[:kind_start]
     is_this_lift = (zone_and_area == lift_identifier[:LIFT_ID_AREA_END]
-                    and lift_part == lift_identifier[LIFT_ID_LIFTID_START:])
+		    and lift_part == lift_identifier[LIFT_ID_LIFTID_START:])
     if not is_this_lift:
-        return None, ERROR_DESTINATION_IDENTITY
+	return None, ERROR_DESTINATION_IDENTITY
     for position_index in range(len(positions)):
-        position_config = positions[position_index]
-        if position_config.get("Enabled") and position_config.get("Name") == destination:
-            return {
-                "Kind": 1,
-                "Level": level_number,
-                "Pos": position_number,
-                "LiftId": lift_part,
-                "PosIdx": position_index,
-            }, 0
+	position_config = positions[position_index]
+	if position_config.get("Enabled") and position_config.get("Name") == destination:
+	    return {
+		"Kind": 1,
+		"Level": level_number,
+		"Pos": position_number,
+		"LiftId": lift_part,
+		"PosIdx": position_index,
+	    }, 0
     return None, ERROR_DESTINATION_RANGE
 
 
@@ -293,27 +296,27 @@ def _check_payload_and_health(leg_kind, mission_fields, lift_inputs):
     Run the payload guard (9079) and the lift health guards (9091, 9092, 9093, 9090).
 
     Args:
-        leg_kind (str): "pickup" or "deliver".
-        mission_fields (dict): Destination and IntendedDelivery.
-        lift_inputs (dict): EStopPulled, AlarmActive, LiftStatus (3 = Faulted), AutoMode. A missing key fails closed.
+	leg_kind (str): "pickup" or "deliver".
+	mission_fields (dict): Destination and IntendedDelivery.
+	lift_inputs (dict): EStopPulled, AlarmActive, LiftStatus (3 = Faulted), AutoMode. A missing key fails closed.
 
     Returns:
-        int: 0 or the first refusing code.
+	int: 0 or the first refusing code.
 
     Side effects: none.  Tags written: none.
     Errors: none.
     Design: MissionGuard.st order 9079, 9091, 9092, 9093, 9090. A signal that is missing is read as the unsafe value.
     """
     if leg_kind == LEG_DELIVER and mission_fields.get("IntendedDelivery") != mission_fields.get("Destination"):
-        return ERROR_INTENDED_DIFFERS
+	return ERROR_INTENDED_DIFFERS
     if lift_inputs.get("EStopPulled", True):
-        return ERROR_ESTOP
+	return ERROR_ESTOP
     if lift_inputs.get("AlarmActive", True):
-        return ERROR_ALARM
+	return ERROR_ALARM
     if lift_inputs.get("LiftStatus", LIFT_STATUS_FAULTED) == LIFT_STATUS_FAULTED:
-        return ERROR_FAULTED
+	return ERROR_FAULTED
     if not lift_inputs.get("AutoMode", False):
-        return ERROR_NOT_AUTO
+	return ERROR_NOT_AUTO
     return 0
 
 
@@ -322,11 +325,11 @@ def _required_direction(leg_kind, role):
     Work out which direction a position needs for a leg.
 
     Args:
-        leg_kind (str): "pickup" or "deliver".
-        role (int): 1 Grid, 2 Conveyor; anything else needs none.
+	leg_kind (str): "pickup" or "deliver".
+	role (int): 1 Grid, 2 Conveyor; anything else needs none.
 
     Returns:
-        int: 1 Inbound, 2 Outbound, or 0 for no check.
+	int: 1 Inbound, 2 Outbound, or 0 for no check.
 
     Side effects: none.  Tags written: none.
     Errors: none.
@@ -334,9 +337,9 @@ def _required_direction(leg_kind, role):
     """
     is_delivery = leg_kind == LEG_DELIVER
     if role == ROLE_GRID:
-        return DIRECTION_INBOUND if is_delivery else DIRECTION_OUTBOUND
+	return DIRECTION_INBOUND if is_delivery else DIRECTION_OUTBOUND
     if role == ROLE_CONVEYOR:
-        return DIRECTION_OUTBOUND if is_delivery else DIRECTION_INBOUND
+	return DIRECTION_OUTBOUND if is_delivery else DIRECTION_INBOUND
     return 0
 
 
@@ -345,13 +348,13 @@ def _check_position(leg_kind, position_inputs):
     Run the position guards 9075, 9074 or 9073, 9076 and the direction check 9077, 9095, 9097.
 
     Args:
-        leg_kind (str): "pickup" or "deliver".
-        position_inputs (dict): Alive, State (2 Empty, 3 Ready; 0 not resolved), Full, PalletPresent, CurrentDirection,
-            DefaultDirection, DirCheck, Role, DirChgAllowed, RequireCNV, RequireAOR, RequestActive, HmiRequest, SendReq,
-            RestoreState. A missing key fails closed (Alive False, State 0).
+	leg_kind (str): "pickup" or "deliver".
+	position_inputs (dict): Alive, State (2 Empty, 3 Ready; 0 not resolved), Full, PalletPresent, CurrentDirection,
+	    DefaultDirection, DirCheck, Role, DirChgAllowed, RequireCNV, RequireAOR, RequestActive, HmiRequest, SendReq,
+	    RestoreState. A missing key fails closed (Alive False, State 0).
 
     Returns:
-        tuple (code, needs_direction_change, required_direction).
+	tuple (code, needs_direction_change, required_direction).
 
     Side effects: none.  Tags written: none.
     Errors: none.
@@ -362,27 +365,27 @@ def _check_position(leg_kind, position_inputs):
     # The effective mode is the current direction, or the configured default when none is set (order Z3c rule 4).
     mode = position_inputs.get("CurrentDirection", 0)
     if mode == 0:
-        mode = position_inputs.get("DefaultDirection", 0)
+	mode = position_inputs.get("DefaultDirection", 0)
     required_direction = _required_direction(leg_kind, position_inputs.get("Role", 0))
     if not position_inputs.get("Alive", False):
-        return ERROR_LINK_DOWN, False, required_direction
+	return ERROR_LINK_DOWN, False, required_direction
     if not is_delivery and state != POSITION_STATE_READY:
-        return ERROR_SOURCE_NOT_READY, False, required_direction
+	return ERROR_SOURCE_NOT_READY, False, required_direction
     if is_delivery and (position_inputs.get("Full", False) or position_inputs.get("PalletPresent", False)
-                        or state != POSITION_STATE_EMPTY):
-        return ERROR_DEST_NOT_EMPTY, False, required_direction
+			or state != POSITION_STATE_EMPTY):
+	return ERROR_DEST_NOT_EMPTY, False, required_direction
     if mode not in (DIRECTION_INBOUND, DIRECTION_OUTBOUND):
-        return ERROR_NO_MODE, False, required_direction
+	return ERROR_NO_MODE, False, required_direction
     if not position_inputs.get("DirCheck", False) or required_direction == 0 or mode == required_direction:
-        return 0, False, required_direction
+	return 0, False, required_direction
     # Direction check (DS-22 2.5 (b)): wrong direction. A pure test: refuse, or report that a change is needed.
     if not position_inputs.get("DirChgAllowed", False):
-        return ERROR_CANNOT_CHANGE_DIRECTION, False, required_direction
+	return ERROR_CANNOT_CHANGE_DIRECTION, False, required_direction
     if position_inputs.get("RequireCNV", False) or position_inputs.get("RequireAOR", False):
-        return ERROR_DIRECTION_NEEDS_ACK, False, required_direction
+	return ERROR_DIRECTION_NEEDS_ACK, False, required_direction
     if (position_inputs.get("RequestActive", False) or position_inputs.get("HmiRequest", False)
-            or position_inputs.get("SendReq", False) or position_inputs.get("RestoreState", 0) != 0):
-        return ERROR_DIRECTION_BUSY, False, required_direction
+	    or position_inputs.get("SendReq", False) or position_inputs.get("RestoreState", 0) != 0):
+	return ERROR_DIRECTION_BUSY, False, required_direction
     return 0, True, required_direction
 
 
@@ -391,26 +394,26 @@ def guard_mission(leg_kind, mission_fields, lift_inputs):
     Run the guards after a mission passed the structural checks and the decode (9079, health, position, direction).
 
     Args:
-        leg_kind (str): "pickup" or "deliver".
-        mission_fields (dict): Destination and IntendedDelivery.
-        lift_inputs (dict): EStopPulled, AlarmActive, LiftStatus, AutoMode, and optionally Position (a dict, see
-            _check_position). When Position is absent, no position guard and no direction check runs.
+	leg_kind (str): "pickup" or "deliver".
+	mission_fields (dict): Destination and IntendedDelivery.
+	lift_inputs (dict): EStopPulled, AlarmActive, LiftStatus, AutoMode, and optionally Position (a dict, see
+	    _check_position). When Position is absent, no position guard and no direction check runs.
 
     Returns:
-        tuple (code, needs_direction_change, required_direction): code 0 means no refusal. needs_direction_change is True
-        when the only thing wrong is the direction and the position may change it (the caller sends the change).
+	tuple (code, needs_direction_change, required_direction): code 0 means no refusal. needs_direction_change is True
+	when the only thing wrong is the direction and the position may change it (the caller sends the change).
 
     Side effects: none.  Tags written: none.
     Errors: none.
     Design: MissionGuard.st; Set A mission-validation.md "Runtime refusals as built". Public so the leg can read
-            needs_direction_change, which validate_mission's three-value result cannot carry.
+	    needs_direction_change, which validate_mission's three-value result cannot carry.
     """
     health_code = _check_payload_and_health(leg_kind, mission_fields, lift_inputs)
     if health_code != 0:
-        return health_code, False, 0
+	return health_code, False, 0
     position_inputs = lift_inputs.get("Position")
     if not isinstance(position_inputs, dict):
-        return 0, False, 0
+	return 0, False, 0
     return _check_position(leg_kind, position_inputs)
 
 
@@ -419,33 +422,33 @@ def validate_mission(mission_fields, leg_kind, area_config, lift_inputs):
     Check a received mission; report the first failing check.
 
     Args:
-        mission_fields (dict): MissionId (text), Destination, IntendedDelivery, HandlingType (1-3), Truncated (bool, optional).
-        leg_kind (str): "pickup" or "deliver".
-        area_config (dict): LiftId (12 character lift identifier) and Positions (list of dicts with Name and Enabled).
-        lift_inputs (dict): see guard_mission.
+	mission_fields (dict): MissionId (text), Destination, IntendedDelivery, HandlingType (1-3), Truncated (bool, optional).
+	leg_kind (str): "pickup" or "deliver".
+	area_config (dict): LiftId (12 character lift identifier) and Positions (list of dicts with Name and Enabled).
+	lift_inputs (dict): see guard_mission.
 
     Returns:
-        tuple (ok, code, reason_text): (True, 0, "") when every check passes, else (False, code, "<code>: <text>")
-        with the text at most 128 characters, ready for build_checkpoint.
+	tuple (ok, code, reason_text): (True, 0, "") when every check passes, else (False, code, "<code>: <text>")
+	with the text at most 128 characters, ready for build_checkpoint.
 
     Side effects: none.  Tags written: none.
     Errors: none (a bad mission is a returned refusal). A leg_kind that is not pickup or deliver raises ValueError (caller bug).
     Design: Set A mission-validation.md order; ValidateMission.st + MissionGuard.st. Scenarios SQ-V1..V6 expect 9105, 9120,
-            9121, 9122, 9126. A direction refusal 9077/9095/9097 is returned like any other; use guard_mission to also
-            learn that a change is needed.
+	    9121, 9122, 9126. A direction refusal 9077/9095/9097 is returned like any other; use guard_mission to also
+	    learn that a change is needed.
     """
     if leg_kind not in (LEG_PICKUP, LEG_DELIVER):
-        raise ValueError("leg_kind must be pickup or deliver")
+	raise ValueError("leg_kind must be pickup or deliver")
     structure_code = _check_structure(mission_fields)
     if structure_code != 0:
-        return _refusal(structure_code)
+	return _refusal(structure_code)
     decoded, decode_code = decode_destination(
-        mission_fields["Destination"], area_config.get("LiftId", ""), area_config.get("Positions", []))
+	mission_fields["Destination"], area_config.get("LiftId", ""), area_config.get("Positions", []))
     if decode_code != 0:
-        return _refusal(decode_code)
+	return _refusal(decode_code)
     guard_code = guard_mission(leg_kind, mission_fields, lift_inputs)[0]
     if guard_code != 0:
-        return _refusal(guard_code)
+	return _refusal(guard_code)
     return True, 0, ""
 
 
@@ -454,36 +457,36 @@ def destination_target(mission_fields, area_config):
     Work out the LiftOUT destination members for the machine from a mission that passed validation.
 
     Args:
-        mission_fields (dict): Destination (text).
-        area_config (dict): LiftId and Positions; a position dict may also hold Side (1 Forward, 2 Reverse),
-            CurrentDirection and DefaultDirection (0, 1 or 2).
+	mission_fields (dict): Destination (text).
+	area_config (dict): LiftId and Positions; a position dict may also hold Side (1 Forward, 2 Reverse),
+	    CurrentDirection and DefaultDirection (0, 1 or 2).
 
     Returns:
-        dict: DestKind, DestLevel, DestPos, DestPosIdx, DestLiftId, DestSide, DestMode. When the destination does not decode
-        as a configured lift position: DestKind 0, DestLevel 0, DestPos 0, DestPosIdx -1, DestLiftId "", DestSide 0, DestMode 0.
+	dict: DestKind, DestLevel, DestPos, DestPosIdx, DestLiftId, DestSide, DestMode. When the destination does not decode
+	as a configured lift position: DestKind 0, DestLevel 0, DestPos 0, DestPosIdx -1, DestLiftId "", DestSide 0, DestMode 0.
 
     Side effects: none.  Tags written: none.
     Errors: none.
     Design: UDT_Movu_LiftOUT.Dest* member descriptions (MovuLift udts.json). ARCHITECT-REVIEW: DS-IGN-03 section 3 lists no Side
-            or direction in Config/Area/<area>/Pos/<k>; this reads optional Side, CurrentDirection and DefaultDirection from
-            the position dict, with 0 when absent. DestMode = CurrentDirection, or DefaultDirection when that is 0.
+	    or direction in Config/Area/<area>/Pos/<k>; this reads optional Side, CurrentDirection and DefaultDirection from
+	    the position dict, with 0 when absent. DestMode = CurrentDirection, or DefaultDirection when that is 0.
     """
     empty_target = {"DestKind": 0, "DestLevel": 0, "DestPos": 0, "DestPosIdx": -1, "DestLiftId": "",
-                    "DestSide": 0, "DestMode": 0}
+		    "DestSide": 0, "DestMode": 0}
     positions = area_config.get("Positions", [])
     decoded, decode_code = decode_destination(mission_fields.get("Destination"), area_config.get("LiftId", ""), positions)
     if decode_code != 0:
-        return empty_target
+	return empty_target
     position_config = positions[decoded["PosIdx"]]
     mode = position_config.get("CurrentDirection", 0)
     if mode == 0:
-        mode = position_config.get("DefaultDirection", 0)
+	mode = position_config.get("DefaultDirection", 0)
     return {
-        "DestKind": decoded["Kind"],
-        "DestLevel": decoded["Level"],
-        "DestPos": decoded["Pos"],
-        "DestPosIdx": decoded["PosIdx"],
-        "DestLiftId": decoded["LiftId"],
-        "DestSide": position_config.get("Side", 0),
-        "DestMode": mode,
+	"DestKind": decoded["Kind"],
+	"DestLevel": decoded["Level"],
+	"DestPos": decoded["Pos"],
+	"DestPosIdx": decoded["PosIdx"],
+	"DestLiftId": decoded["LiftId"],
+	"DestSide": position_config.get("Side", 0),
+	"DestMode": mode,
     }
