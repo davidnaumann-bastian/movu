@@ -1,7 +1,7 @@
 services:
-  mike-ignition:
+  movu-ignition:
     image: inductiveautomation/ignition:8.3
-    container_name: mike-ignition
+    container_name: movu-ignition
     environment:
       ACCEPT_IGNITION_EULA: "Y"
       GATEWAY_ADMIN_USERNAME: ${IGNITION_USERNAME:?Set IGNITION_USERNAME in .env}
@@ -15,9 +15,9 @@ services:
       - ./mike/ignition/projects:/usr/local/bin/ignition/data/projects
     command: ["-n", "ignition"]
     restart: unless-stopped
-  mike-mockoon:
+  movu-mockoon:
     image: mockoon/cli:latest
-    container_name: mike-mockoon-server
+    container_name: movu-mockoon-server
     ports:
       - "3001:3001"
       - "3006:3006"
@@ -33,8 +33,8 @@ services:
       - "3006"
     restart: unless-stopped
     depends_on:
-      - mike-ignition
+      - movu-ignition
 
 volumes:
-  mike-ignition-data:
+  movu-ignition-data:
 
