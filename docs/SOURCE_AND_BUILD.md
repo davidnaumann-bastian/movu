@@ -21,6 +21,13 @@ None of those canonical inputs is present in this repository. This is the larges
 
 A generated file may be changed temporarily for local investigation, but the change is not durable until it is also made in the canonical source and regenerated.
 
+## Ignition Data Types
+
+1. Load movu_udts and then movu_tags
+2. In movu tags change strings marked as CHANGE
+    1. Config/Channel/Main/Host and Config/Channel/Main/Port (ex. Host=localhost,port=3006 would be http://localhost:3006)
+    2. Config/PLC/Device and Config/PLC/IP (ex. MovuMichelenPLC and 192.168.254.1)
+
 ## Required future build workflow
 
 The team should add:
