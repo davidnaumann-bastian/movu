@@ -1,6 +1,6 @@
-> **Breadcrumbs:** [Knowledge base](README.md) / Runtime model
+> **Breadcrumbs:** [Book home](README.md) / Part I — Understand the system
 
-# Runtime model
+# Chapter 4 — Runtime model
 
 For diagrams and the complete subsystem walkthrough, start with [Architecture overview](ARCHITECTURE.md). This page is the shorter operational model needed when tracing a code change.
 
@@ -133,4 +133,4 @@ Do not infer internal state only from a mirror tag during an active transition. 
 
 ---
 
-Previous: [Configuration](CONFIGURATION.md) · Next: [Development workflow](DEVELOPMENT.md)
+Previous: [Chapter 3 — Architecture](ARCHITECTURE.md) · Next: [Chapter 5 — Source and build model](SOURCE_AND_BUILD.md)

@@ -1,6 +1,6 @@
-> **Breadcrumbs:** [Knowledge base](README.md) / Development workflow
+> **Breadcrumbs:** [Book home](README.md) / Part II — Build and change it
 
-# Development workflow
+# Chapter 6 — Development workflow
 
 ## Before editing
 
@@ -96,4 +96,4 @@ Run all checks documented in [Testing and validation](TESTING.md). Since no stan
 
 ---
 
-Previous: [Runtime model](RUNTIME_MODEL.md) · Next: [Testing and validation](TESTING.md)
+Previous: [Chapter 5 — Source and build model](SOURCE_AND_BUILD.md) · Next: [Chapter 7 — Configuration](CONFIGURATION.md)

@@ -22,6 +22,7 @@
 **/keystore/
 
 # Runtime configuration (environment-specific)
+.env
 **/config/local
 **/config/resources/local
 

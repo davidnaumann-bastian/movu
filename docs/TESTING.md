@@ -1,6 +1,6 @@
-> **Breadcrumbs:** [Knowledge base](README.md) / Testing and validation
+> **Breadcrumbs:** [Book home](README.md) / Part III — Prove and operate it
 
-# Testing and validation
+# Chapter 10 — Testing and validation
 
 ## Current test assets
 
@@ -117,4 +117,4 @@ A behavior change should include, in the review or handoff:
 
 ---
 
-Previous: [Development workflow](DEVELOPMENT.md) · Next: [Troubleshooting](TROUBLESHOOTING.md)
+Previous: [Chapter 9 — Movu API contract](API_CONTRACT.md) · Next: [Chapter 11 — End-to-end scenarios](SCENARIOS.md)

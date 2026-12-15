@@ -1,4 +1,4 @@
-> **Breadcrumbs:** [Knowledge base](README.md) / Open questions
+> **Breadcrumbs:** [Book home](README.md) / Appendices
 
 # Open questions
 
@@ -154,4 +154,4 @@ Questions found in the generated Movu-Mechelen project. These are decisions or v
 
 ---
 
-Previous: [Support concerns](support_concerns.md) · Home: [Knowledge base](README.md)
+Previous: [Appendix B — Decision records](DECISIONS.md) · Home: [Book home](README.md)

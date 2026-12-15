@@ -1,6 +1,6 @@
-> **Breadcrumbs:** [Knowledge base](README.md) / Troubleshooting
+> **Breadcrumbs:** [Book home](README.md) / Part III — Prove and operate it
 
-# Troubleshooting
+# Chapter 12 — Troubleshooting
 
 Use evidence in this order: configuration, generation/timers, request records, channel/area state, journals, then logger. Avoid restarting first; a restart clears active state and can remove useful evidence.
 
@@ -167,4 +167,4 @@ Also consult [Support concerns](support_concerns.md) before choosing a restart a
 
 ---
 
-Previous: [Testing and validation](TESTING.md) · Next: [Support concerns](support_concerns.md)
+Previous: [Chapter 11 — End-to-end scenarios](SCENARIOS.md) · Next: [Chapter 13 — Deployment and rollback](DEPLOYMENT.md)

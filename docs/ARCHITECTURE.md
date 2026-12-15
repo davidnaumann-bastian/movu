@@ -1,6 +1,6 @@
-> **Breadcrumbs:** [Knowledge base](README.md) / Architecture overview
+> **Breadcrumbs:** [Book home](README.md) / Part I — Understand the system
 
-# Movu-Mechelen architecture
+# Chapter 3 — Architecture
 
 ## Purpose and scope
 
@@ -589,5 +589,5 @@ For a control tick, unreadable inputs are represented as `None` and core logic t
 
 ---
 
-Previous: [Repository map](REPOSITORY_MAP.md) · Next: [Configuration](CONFIGURATION.md)
+Previous: [Chapter 2 — Repository map](REPOSITORY_MAP.md) · Next: [Chapter 4 — Runtime model](RUNTIME_MODEL.md)
 

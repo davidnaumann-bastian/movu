@@ -1,6 +1,6 @@
-> **Breadcrumbs:** [Knowledge base](README.md) / Configuration
+> **Breadcrumbs:** [Book home](README.md) / Part II — Build and change it
 
-# Configuration
+# Chapter 7 — Configuration
 
 Runtime configuration is tag-driven under:
 
@@ -109,4 +109,4 @@ A normal value change is therefore hot-read. A topology change is not because th
 
 ---
 
-Previous: [Architecture overview](ARCHITECTURE.md) · Next: [Runtime model](RUNTIME_MODEL.md)
+Previous: [Chapter 6 — Development workflow](DEVELOPMENT.md) · Next: [Chapter 8 — Tag and data contract](TAG_CONTRACT.md)

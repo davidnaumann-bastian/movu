@@ -1,6 +1,6 @@
-> **Breadcrumbs:** [Knowledge base](README.md) / Getting started
+> **Breadcrumbs:** [Book home](README.md) / Part I — Understand the system
 
-# Getting started
+# Chapter 1 — Getting started
 
 ## Prerequisites
 
@@ -94,4 +94,4 @@ Use a restart only for controlled investigation or deployment. A project or gate
 
 ---
 
-Previous: [Knowledge base](README.md) · Next: [Repository map](REPOSITORY_MAP.md)
+Previous: [Book home](README.md) · Next: [Chapter 2 — Repository map](REPOSITORY_MAP.md)

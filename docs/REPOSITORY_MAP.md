@@ -1,6 +1,6 @@
-> **Breadcrumbs:** [Knowledge base](README.md) / Repository map
+> **Breadcrumbs:** [Book home](README.md) / Part I — Understand the system
 
-# Repository map
+# Chapter 2 — Repository map
 
 ## Top-level layout
 
@@ -96,4 +96,4 @@ Only one gateway worker timer exists: `MovuWorker_Main`.
 
 ---
 
-Previous: [Getting started](GETTING_STARTED.md) · Next: [Architecture overview](ARCHITECTURE.md)
+Previous: [Chapter 1 — Getting started](GETTING_STARTED.md) · Next: [Chapter 3 — Architecture](ARCHITECTURE.md)

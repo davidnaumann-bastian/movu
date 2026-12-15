@@ -1,6 +1,6 @@
-> **Breadcrumbs:** [Knowledge base](README.md) / Support concerns
+> **Breadcrumbs:** [Book home](README.md) / Part III — Prove and operate it
 
-# Support concerns and expected gateway access
+# Chapter 14 — Support concerns
 
 ## Overall judgment
 
@@ -134,4 +134,4 @@ For a correctly configured and stable installation, a support engineer should on
 
 ---
 
-Previous: [Troubleshooting](TROUBLESHOOTING.md) · Next: [Open questions](open_questions.md)
+Previous: [Chapter 13 — Deployment and rollback](DEPLOYMENT.md) · Next: [Appendix A — Glossary](GLOSSARY.md)
