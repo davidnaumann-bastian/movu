@@ -1,0 +1,40 @@
+services:
+  mike-ignition:
+    image: inductiveautomation/ignition:8.3
+    container_name: mike-ignition
+    environment:
+      ACCEPT_IGNITION_EULA: "Y"
+      GATEWAY_ADMIN_USERNAME: ${IGNITION_USERNAME:?Set IGNITION_USERNAME in .env}
+      GATEWAY_ADMIN_PASSWORD: ${IGNITION_PASSWORD:?Set IGNITION_PASSWORD in .env}
+      IGNITION_EDITION: "standard"
+    ports:
+      - "9000:8088"
+      - "9001:8043"
+    volumes:
+      - ./mike/ignition/config:/usr/local/bin/ignition/data/config
+      - ./mike/ignition/projects:/usr/local/bin/ignition/data/projects
+    command: ["-n", "ignition"]
+    restart: unless-stopped
+  mike-mockoon:
+    image: mockoon/cli:latest
+    container_name: mike-mockoon-server
+    ports:
+      - "3001:3001"
+      - "3006:3006"
+    volumes:
+      - ./movu_mocks/equipment.json:/data/equipment.json:readonly
+      - ./movu_mocks/lift.json:/data/lift.json:readonly
+    command: 
+      - "--data"
+      - "/data/equipment.json"
+      - "/data/lift.json"
+      - "--port"
+      - "3001"
+      - "3006"
+    restart: unless-stopped
+    depends_on:
+      - mike-ignition
+
+volumes:
+  mike-ignition-data:
+

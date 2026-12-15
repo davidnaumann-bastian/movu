@@ -1,0 +1,2155 @@
+{
+  "uuid": "d81280c4-9451-4094-a62f-d88dfe2d307f",
+  "lastMigration": 33,
+  "name": "Bastian Movu Equipment",
+  "endpointPrefix": "",
+  "latency": 0,
+  "port": 3006,
+  "hostname": "",
+  "folders": [
+    {
+      "uuid": "9a121da0-cac1-4ec8-8cc4-e20e7922fcf8",
+      "name": "Health",
+      "children": [
+        {
+          "type": "route",
+          "uuid": "18363a98-eff3-416d-89ac-0883f1de4d26"
+        }
+      ]
+    },
+    {
+      "uuid": "fa854774-90b0-42e4-ba37-32b244dbd58a",
+      "name": "Loads",
+      "children": [
+        {
+          "type": "route",
+          "uuid": "f22092d6-254b-408e-866d-b7f34526d054"
+        },
+        {
+          "type": "route",
+          "uuid": "244e36fb-e367-4d0b-97a2-6005db27ef21"
+        }
+      ]
+    },
+    {
+      "uuid": "9f482c68-5c38-4935-a5c4-bf8f32257ee6",
+      "name": "Missions",
+      "children": [
+        {
+          "type": "route",
+          "uuid": "f561c105-cd52-4c8a-ae71-6db80d35d7a9"
+        },
+        {
+          "type": "route",
+          "uuid": "fb6fb7d1-482d-429b-9727-bfa6beb2975d"
+        },
+        {
+          "type": "route",
+          "uuid": "6b0842c1-9113-461a-9b41-6a826385845e"
+        },
+        {
+          "type": "route",
+          "uuid": "d94ae383-3265-45b0-b00c-7071804f1d7a"
+        },
+        {
+          "type": "route",
+          "uuid": "c6961043-bde7-4fb4-a540-da5cdc7aa1e5"
+        },
+        {
+          "type": "route",
+          "uuid": "f43281fc-2e09-4c51-858c-32c9803b9f37"
+        },
+        {
+          "type": "route",
+          "uuid": "152bf7a8-8e9e-4e22-9ac5-f89d6142b88f"
+        },
+        {
+          "type": "route",
+          "uuid": "f7b0c80b-99e1-468f-90c9-5c71c222d12e"
+        },
+        {
+          "type": "route",
+          "uuid": "098be8b1-57bf-4f26-8d99-6d40235180d1"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "uuid": "18363a98-eff3-416d-89ac-0883f1de4d26",
+      "type": "http",
+      "documentation": "Returns the current health report for the api.",
+      "method": "get",
+      "endpoint": "movu-api/equipment/v1/health",
+      "responses": [
+        {
+          "uuid": "f0ad15f5-16af-4f53-92ed-203cb8b9a06e",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "DATABUCKET",
+          "filePath": "",
+          "databucketID": "uwn1",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "1f96977b-a9fd-4089-ba62-df6e177b3056",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "",
+          "headers": [],
+          "bodyType": "DATABUCKET",
+          "filePath": "",
+          "databucketID": "r7sj",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "58c0eb38-4a85-4573-98ce-0009c2789772",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 503,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "f22092d6-254b-408e-866d-b7f34526d054",
+      "type": "http",
+      "documentation": "Assigns and returns best entry.",
+      "method": "post",
+      "endpoint": "movu-api/equipment/v1/load/entry-selection",
+      "responses": [
+        {
+          "uuid": "39f02cd5-ca6a-48d0-8bf4-6e37cf31a7a1",
+          "body": "{\r\n  \"entryIdentifier\": \"string\"\r\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "RequestedLoad",
+              "invert": false,
+              "operator": "valid_json_schema"
+            },
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "unprocessable",
+              "invert": true,
+              "operator": "regex_i"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "e8fd2384-0cfa-43bc-adac-22228c6f1ec5",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "RequestedLoad",
+              "invert": true,
+              "operator": "valid_json_schema"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "b67b380b-8651-4728-ab7f-338ee02455db",
+          "body": "{\r\n  \"failureReasons\": [\r\n    \"Unknown\"\r\n  ]\r\n}",
+          "latency": 0,
+          "statusCode": 422,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "RequestedLoad",
+              "invert": false,
+              "operator": "valid_json_schema"
+            },
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "unprocessable",
+              "invert": false,
+              "operator": "regex_i"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "2e02027e-cee7-4a17-a745-be1e053546e3",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "244e36fb-e367-4d0b-97a2-6005db27ef21",
+      "type": "http",
+      "documentation": "Create or Update a load",
+      "method": "put",
+      "endpoint": "movu-api/equipment/v1/load/:externId",
+      "responses": [
+        {
+          "uuid": "d11bc7fb-3b6e-46b3-8224-51af945f57ef",
+          "body": "{\r\n  \"id\": \"{{faker 'number.int' min=1 max=55}}\",\r\n  \"externId\": \"{{faker 'string.uuid'}}\"\r\n}",
+          "latency": 0,
+          "statusCode": 201,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "LoadDetails",
+              "invert": false,
+              "operator": "valid_json_schema"
+            },
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "unprocessable",
+              "invert": true,
+              "operator": "regex_i"
+            },
+            {
+              "target": "params",
+              "modifier": "externId",
+              "value": "IDNew123",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "87721885-8b2d-42d7-9049-4a3f1c2d44f5",
+          "body": "{\r\n  \"id\": \"{{faker 'number.int' min=1 max=55}}\",\r\n  \"externId\": \"{{faker 'string.uuid'}}\"\r\n}",
+          "latency": 0,
+          "statusCode": 202,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "LoadDetails",
+              "invert": false,
+              "operator": "valid_json_schema"
+            },
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "unprocessable",
+              "invert": true,
+              "operator": "regex_i"
+            },
+            {
+              "target": "params",
+              "modifier": "externId",
+              "value": "IDOld123",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "4895a0e2-07fe-4a5b-a881-178e278d6668",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "LoadDetails",
+              "invert": true,
+              "operator": "valid_json_schema"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "a709a88d-64a9-4ceb-a5ac-727f44eb5fdb",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 422,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "LoadDetails",
+              "invert": false,
+              "operator": "valid_json_schema"
+            },
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "unprocessable",
+              "invert": false,
+              "operator": "regex_i"
+            },
+            {
+              "target": "params",
+              "modifier": "externId",
+              "value": "IDNew123",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "b79e2847-7a7c-4b24-99aa-c989a544c538",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "",
+          "headers": [],
+          "bodyType": "DATABUCKET",
+          "filePath": "",
+          "databucketID": "r7sj",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "fb6fb7d1-482d-429b-9727-bfa6beb2975d",
+      "type": "http",
+      "documentation": "Request mission cancellation",
+      "method": "put",
+      "endpoint": "movu-api/equipment/v1/mission/:missionId/cancel",
+      "responses": [
+        {
+          "uuid": "8f2dc896-3a31-4fdc-82ce-75a09906d2b3",
+          "body": "{\r\n  \"taskIds\": [ \"{{urlParam 'missionId'}}\" ]\r\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "params",
+              "modifier": "missionId",
+              "value": "Mission123",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "ba8dd696-ec61-4787-9feb-388636d50359",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 404,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "params",
+              "modifier": "missionId",
+              "value": "MissionNF123",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "471ac5e3-b392-4204-b632-e6cc125aa66a",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 422,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "params",
+              "modifier": "missionId",
+              "value": "MissionUNR123",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "700b4cf4-df56-4b60-924a-e796b1b82c81",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "",
+          "headers": [],
+          "bodyType": "DATABUCKET",
+          "filePath": "",
+          "databucketID": "r7sj",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "6b0842c1-9113-461a-9b41-6a826385845e",
+      "type": "http",
+      "documentation": "Creates a retrieval mission.",
+      "method": "post",
+      "endpoint": "movu-api/equipment/v1/mission/retrieve",
+      "responses": [
+        {
+          "uuid": "7b62da76-831a-494c-92a3-56b485b65a67",
+          "body": "{\r\n  \"id\": \"{{data 'MissionIDBucket' (body 'mission.externId')}}\",\r\n  \"externId\": \"{{body 'mission.externId'}}\"\r\n}",
+          "latency": 0,
+          "statusCode": 201,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "RetrievalRequest",
+              "invert": false,
+              "operator": "valid_json_schema"
+            },
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "unprocessable",
+              "invert": true,
+              "operator": "regex_i"
+            },
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "EJECT",
+              "invert": true,
+              "operator": "regex_i"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": [
+            {
+              "uuid": "49f9e3dd-b40e-4049-b113-da0e3e7236e8",
+              "latency": 100
+            },
+            {
+              "uuid": "a0c6e959-38ce-4454-a1a5-0605c327b2f5",
+              "latency": 300
+            }
+          ]
+        },
+        {
+          "uuid": "4eeb738b-da39-4ccf-83f8-1b0e2da3c2ed",
+          "body": "{\r\n  \"id\": \"{{faker 'number.int' min=1 max=55}}\",\r\n  \"externId\": \"{{body 'Mission.ExternId'}}\"\r\n}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": " (EJECT)",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "RetrievalRequest",
+              "invert": false,
+              "operator": "valid_json_schema"
+            },
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "unprocessable",
+              "invert": true,
+              "operator": "regex_i"
+            },
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "EJECT",
+              "invert": false,
+              "operator": "regex_i"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": [
+            {
+              "uuid": "60d3673c-a44e-4257-b96c-d9f36f732de6",
+              "latency": 0
+            }
+          ]
+        },
+        {
+          "uuid": "a4629670-820e-443b-9ee7-85f669a49dee",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "RetrievalRequest",
+              "invert": true,
+              "operator": "valid_json_schema"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": [
+            {
+              "uuid": "ead45977-31cc-465a-b23f-32fb05232ed7",
+              "latency": 0
+            }
+          ]
+        },
+        {
+          "uuid": "a4bb2f9e-5fe6-421e-8aca-4d064193a077",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 422,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "RetrievalRequest",
+              "invert": false,
+              "operator": "valid_json_schema"
+            },
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "unprocessable",
+              "invert": false,
+              "operator": "regex_i"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": [
+            {
+              "uuid": "ead45977-31cc-465a-b23f-32fb05232ed7",
+              "latency": 0
+            }
+          ]
+        },
+        {
+          "uuid": "9084abaa-ab1b-4f74-9a44-5688a98d1e9c",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "",
+          "headers": [],
+          "bodyType": "DATABUCKET",
+          "filePath": "",
+          "databucketID": "r7sj",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "d94ae383-3265-45b0-b00c-7071804f1d7a",
+      "type": "http",
+      "documentation": "Creates a store load mission.",
+      "method": "post",
+      "endpoint": "movu-api/equipment/v1/mission/store",
+      "responses": [
+        {
+          "uuid": "e9c1fdc6-17c8-4959-87e3-53a09c971ce7",
+          "body": "{\r\n  \"id\": \"{{data 'MissionIDBucket' (body 'mission.externId')}}\",\r\n  \"externId\": \"{{body 'mission.externId'}}\"\r\n}",
+          "latency": 0,
+          "statusCode": 201,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "StoreLoadRequest",
+              "invert": false,
+              "operator": "valid_json_schema"
+            },
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "unprocessable",
+              "invert": true,
+              "operator": "regex_i"
+            },
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "EJECT",
+              "invert": true,
+              "operator": "regex_i"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": [
+            {
+              "uuid": "e5d6375f-fc35-4ff3-974d-1698b2d5abeb",
+              "latency": 100
+            },
+            {
+              "uuid": "dcf781cd-3d0a-4680-a69a-92fc93186a1d",
+              "latency": 300
+            }
+          ]
+        },
+        {
+          "uuid": "31b7005a-0d43-42d2-9216-40221edbd7b6",
+          "body": "",
+          "latency": 0,
+          "statusCode": 400,
+          "label": " (EJECT)",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "StoreLoadRequest",
+              "invert": false,
+              "operator": "valid_json_schema"
+            },
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "unprocessable",
+              "invert": true,
+              "operator": "regex_i"
+            },
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "EJECT",
+              "invert": false,
+              "operator": "regex_i"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": [
+            {
+              "uuid": "ed09683e-6fa0-486d-af16-eefa5b21702f",
+              "latency": 0
+            }
+          ]
+        },
+        {
+          "uuid": "36320d85-7aa8-4c6b-b770-cb7479fc6acd",
+          "body": "",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "StoreLoadRequest",
+              "invert": true,
+              "operator": "valid_json_schema"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "e7ba4747-d519-4693-acad-2bfb31ef4bda",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 422,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "StoreLoadRequest",
+              "invert": false,
+              "operator": "valid_json_schema"
+            },
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "unprocessable",
+              "invert": false,
+              "operator": "regex_i"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": [
+            {
+              "uuid": "0b125134-11f8-4e3d-a337-5de9daaa9cf8",
+              "latency": 0
+            }
+          ]
+        },
+        {
+          "uuid": "bf329463-1bd1-428e-801d-32e4864f7c17",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "",
+          "headers": [],
+          "bodyType": "DATABUCKET",
+          "filePath": "",
+          "databucketID": "r7sj",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "c6961043-bde7-4fb4-a540-da5cdc7aa1e5",
+      "type": "http",
+      "documentation": "Creates load transfer mission.",
+      "method": "post",
+      "endpoint": "movu-api/equipment/v1/mission/transfer",
+      "responses": [
+        {
+          "uuid": "98a72b8d-ee58-4be7-969a-7ae4332bfddc",
+          "body": "{\r\n  \"id\": \"{{data 'MissionIDBucket' (body 'mission.externId')}}\",\r\n  \"externId\": \"{{body 'mission.externId'}}\"\r\n}",
+          "latency": 0,
+          "statusCode": 201,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "LoadTransferRequest",
+              "invert": false,
+              "operator": "valid_json_schema"
+            },
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "unprocessable",
+              "invert": true,
+              "operator": "regex_i"
+            },
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "EJECT",
+              "invert": true,
+              "operator": "regex_i"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": [
+            {
+              "uuid": "b03c68ff-e165-40bf-a024-d1a118f6e30a",
+              "latency": 100
+            },
+            {
+              "uuid": "368168f0-028d-41e0-a723-f310ab4eb3db",
+              "latency": 300
+            }
+          ]
+        },
+        {
+          "uuid": "0659c2fe-85f5-4066-83b6-d2db45cbe6e7",
+          "body": "",
+          "latency": 0,
+          "statusCode": 400,
+          "label": " (EJECT)",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "LoadTransferRequest",
+              "invert": false,
+              "operator": "valid_json_schema"
+            },
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "unprocessable",
+              "invert": true,
+              "operator": "regex_i"
+            },
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "EJECT",
+              "invert": false,
+              "operator": "regex_i"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": [
+            {
+              "uuid": "abcda2fb-00e0-4fa3-a2be-bc1157815d40",
+              "latency": 0
+            }
+          ]
+        },
+        {
+          "uuid": "46509f09-3948-4480-bef4-63bce1688c96",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "LoadTransferRequest",
+              "invert": true,
+              "operator": "valid_json_schema"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": [
+            {
+              "uuid": "ca75a636-2976-4128-8671-9888a2a16415",
+              "latency": 0
+            }
+          ]
+        },
+        {
+          "uuid": "88d62b82-e217-4e80-bf84-24782aef1b01",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 422,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "LoadTransferRequest",
+              "invert": false,
+              "operator": "valid_json_schema"
+            },
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "unprocessable",
+              "invert": false,
+              "operator": "regex_i"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": [
+            {
+              "uuid": "ca75a636-2976-4128-8671-9888a2a16415",
+              "latency": 0
+            }
+          ]
+        },
+        {
+          "uuid": "92a4b970-4bc3-48d6-9685-d06a629ac1d4",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "",
+          "headers": [],
+          "bodyType": "DATABUCKET",
+          "filePath": "",
+          "databucketID": "r7sj",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "f43281fc-2e09-4c51-858c-32c9803b9f37",
+      "type": "http",
+      "documentation": "Gets latest mission details by external ID",
+      "method": "get",
+      "endpoint": "movu-api/equipment/v1/mission/extern/:externId",
+      "responses": [
+        {
+          "uuid": "03497bba-c325-405b-b53b-f1dc541f85c3",
+          "body": "{\r\n  \"Id\": 1,\r\n  \"ExternId\": \"{{urlParam 'externId'}}\",\r\n  \"Type\": \"Retrieval\",\r\n  \"Tasks\": [\r\n    {\r\n      \"TaskId\": 10,\r\n      \"Faulted\": false,\r\n      \"Cancelled\": false,\r\n      \"LoadId\": 90,\r\n      \"LoadExternId\": \"LOAD1\",\r\n      \"SourceLocationId\": 100,\r\n      \"DestinationLocationId\": 200\r\n    },\r\n    {\r\n      \"TaskId\": 11,\r\n      \"Faulted\": false,\r\n      \"Cancelled\": false,\r\n      \"LoadId\": 80,\r\n      \"LoadExternId\": \"LOAD1\",\r\n      \"SourceLocationId\": 110,\r\n      \"DestinationLocationId\": 220\r\n    },\r\n    {\r\n      \"TaskId\": 12,\r\n      \"Faulted\": true,\r\n      \"Cancelled\": false,\r\n      \"LoadId\": 70,\r\n      \"LoadExternId\": \"LOAD3\",\r\n      \"SourceLocationId\": 120,\r\n      \"DestinationLocationId\": 230\r\n    }\r\n  ]\r\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "params",
+              "modifier": "externId",
+              "value": "IDVal123",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "0637dbbf-3bbf-43d3-b2a0-b26c3b5dd1c7",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 404,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "params",
+              "modifier": "externId",
+              "value": "IDVal123",
+              "invert": true,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "acc0d981-c83e-4be1-8c1d-a847b2b15264",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "",
+          "headers": [],
+          "bodyType": "DATABUCKET",
+          "filePath": "",
+          "databucketID": "r7sj",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "152bf7a8-8e9e-4e22-9ac5-f89d6142b88f",
+      "type": "http",
+      "documentation": "Gets latest mission details.",
+      "method": "get",
+      "endpoint": "movu-api/equipment/v1/mission/:missionId",
+      "responses": [
+        {
+          "uuid": "5c2c0018-2105-44c4-8b2e-d563586b9d10",
+          "body": "{\r\n  \"Id\": 1,\r\n  \"ExternId\": \"{{urlParam 'missionId'}}\",\r\n  \"Type\": \"Retrieval\",\r\n  \"Tasks\": [\r\n    {\r\n      \"TaskId\": 1,\r\n      \"Faulted\": false,\r\n      \"Cancelled\": false,\r\n      \"LoadId\": 10,\r\n      \"LoadExternId\": \"LOAD1\",\r\n      \"SourceLocationId\": 50,\r\n      \"DestinationLocationId\": 100\r\n    },\r\n    {\r\n      \"TaskId\": 2,\r\n      \"Faulted\": false,\r\n      \"Cancelled\": false,\r\n      \"LoadId\": 20,\r\n      \"LoadExternId\": \"LOAD2\",\r\n      \"SourceLocationId\": 60,\r\n      \"DestinationLocationId\": 200\r\n    },\r\n    {\r\n      \"TaskId\": 3,\r\n      \"Faulted\": false,\r\n      \"Cancelled\": false,\r\n      \"LoadId\": 30,\r\n      \"LoadExternId\": \"LOAD3\",\r\n      \"SourceLocationId\": 70,\r\n      \"DestinationLocationId\": 300\r\n    }\r\n  ]\r\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "params",
+              "modifier": "missionId",
+              "value": "Mission123",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "bc855a21-c5a6-4b24-a42b-87340c965462",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 404,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "params",
+              "modifier": "missionId",
+              "value": "Mission123",
+              "invert": true,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "059cf2aa-e27f-4524-9882-a1d4fec58cbd",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "",
+          "headers": [],
+          "bodyType": "DATABUCKET",
+          "filePath": "",
+          "databucketID": "r7sj",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "f7b0c80b-99e1-468f-90c9-5c71c222d12e",
+      "type": "http",
+      "documentation": "Uodates mission priority.",
+      "method": "put",
+      "endpoint": "movu-api/equipment/v1/mission/:missionId/priority",
+      "responses": [
+        {
+          "uuid": "20c467b8-7364-4b44-a4cd-be069704523a",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "params",
+              "modifier": "missionId",
+              "value": "Mission123",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "7e2ff8d0-9dd1-4ebc-b780-2c8c2d447a2b",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 404,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "params",
+              "modifier": "missionId",
+              "value": "Mission123",
+              "invert": true,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "fa1ca50a-84be-4fe5-96bf-e031ba45d7b3",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "",
+          "headers": [],
+          "bodyType": "DATABUCKET",
+          "filePath": "",
+          "databucketID": "r7sj",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "098be8b1-57bf-4f26-8d99-6d40235180d1",
+      "type": "http",
+      "documentation": "",
+      "method": "put",
+      "endpoint": "movu-api/equipment/v1/task/:taskId/cancel",
+      "responses": [
+        {
+          "uuid": "f5a980dd-bb13-4bad-99b4-5a58320f3520",
+          "body": "{\r\n  \"taskIds\": [\r\n    \"{{urlParam 'taskId'}}\"\r\n  ]\r\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "params",
+              "modifier": "taskId",
+              "value": "Task123",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "c810402e-4bf0-4c60-8746-0b4fcab59e46",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 404,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "params",
+              "modifier": "taskId",
+              "value": "Task123",
+              "invert": true,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "4f260b9d-cad8-4632-9082-aa4df9d5ef6c",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 422,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "a92447e5-1989-41da-8b25-73b233040a42",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "",
+          "headers": [],
+          "bodyType": "DATABUCKET",
+          "filePath": "",
+          "databucketID": "r7sj",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "fd94e92f-cf26-42a0-8d62-8632df57af0a",
+      "type": "http",
+      "documentation": "Gets latest task details",
+      "method": "get",
+      "endpoint": "movu-api/equipment/v1/task/:taskId",
+      "responses": [
+        {
+          "uuid": "fb5d7969-247b-4d81-b26b-613f3e7ccf15",
+          "body": "{\r\n  \"Id\": 1,\r\n  \"State\": \"Executing\",\r\n  \"SequenceId\": 1,\r\n  \"Faulted\": false,\r\n  \"Cancelled\": false,\r\n  \"Load\": {\r\n    \"Id\": 1,\r\n    \"ExternId\": \"LOAD1\"\r\n  },\r\n  \"Source\": {\r\n    \"Id\": 1,\r\n    \"ExternId\": \"LOC1\",\r\n    \"Level\": 1\r\n  },\r\n  \"Destination\": {\r\n    \"Id\": 5,\r\n    \"ExternId\": \"DROP1\",\r\n    \"Level\": 1\r\n  }\r\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "params",
+              "modifier": "taskId",
+              "value": "Task123",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "0e2ababf-c372-4888-a22f-dac03910212f",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 404,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "params",
+              "modifier": "taskId",
+              "value": "Task123",
+              "invert": true,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "cb630614-be0b-470a-b813-f38569f20647",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "f561c105-cd52-4c8a-ae71-6db80d35d7a9",
+      "type": "http",
+      "documentation": "",
+      "method": "put",
+      "endpoint": "movu-api/equipment/v1/mission/extern/:externId/cancel",
+      "responses": [
+        {
+          "uuid": "a919085b-c701-40a4-a330-bf05ce417d2d",
+          "body": "{\r\n  \"taskIds\": \"{{urlParam 'externId'}}\"\r\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "params",
+              "modifier": "externId",
+              "value": "IDNew123",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "39e70a6a-4860-4413-b665-44d829690b15",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 404,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "params",
+              "modifier": "externId",
+              "value": "IDNf123",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "5fd52b31-30e4-451c-a607-66e74a0690de",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 422,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "params",
+              "modifier": "externId",
+              "value": "IDUnp123",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "60151f8a-e926-4236-8fee-3e70945bed6d",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "",
+          "headers": [],
+          "bodyType": "DATABUCKET",
+          "filePath": "",
+          "databucketID": "r7sj",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "folder",
+      "uuid": "9a121da0-cac1-4ec8-8cc4-e20e7922fcf8"
+    },
+    {
+      "type": "folder",
+      "uuid": "fa854774-90b0-42e4-ba37-32b244dbd58a"
+    },
+    {
+      "type": "folder",
+      "uuid": "9f482c68-5c38-4935-a5c4-bf8f32257ee6"
+    },
+    {
+      "type": "route",
+      "uuid": "fd94e92f-cf26-42a0-8d62-8632df57af0a"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [
+    {
+      "key": "Content-Type",
+      "value": "application/json"
+    },
+    {
+      "key": "Access-Control-Allow-Origin",
+      "value": "*"
+    },
+    {
+      "key": "Access-Control-Allow-Methods",
+      "value": "GET,POST,PUT,PATCH,DELETE,HEAD,OPTIONS"
+    },
+    {
+      "key": "Access-Control-Allow-Headers",
+      "value": "Content-Type, Origin, Accept, Authorization, Content-Length, X-Requested-With"
+    }
+  ],
+  "proxyReqHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "proxyResHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "data": [
+    {
+      "uuid": "62cf5e26-334c-4ee6-a38c-ca6f4f563031",
+      "id": "37bx",
+      "name": "CancellationDetails",
+      "documentation": "",
+      "value": " {\r\n  \"type\": \"object\",\r\n  \"properties\": {\r\n    \"taskIds\": {\r\n      \"type\": \"array\",\r\n      \"items\": {\r\n        \"type\": \"integer\",\r\n        \"format\": \"int32\"\r\n      },\r\n      \"nullable\": true\r\n    }\r\n  },\r\n  \"additionalProperties\": false\r\n}"
+    },
+    {
+      "uuid": "d7e78d7c-2cdf-411b-b391-d69c4e80c3b1",
+      "id": "pm0p",
+      "name": "EntryErrorDetails",
+      "documentation": "",
+      "value": "{\r\n  \"type\": \"object\",\r\n  \"properties\": {\r\n    \"failureReasons\": {\r\n      \"type\": \"array\",\r\n      \"items\": {\r\n        \"$ref\": \"#/components/schemas/EntryFailureReason\"\r\n      },\r\n      \"nullable\": true\r\n    }\r\n  },\r\n  \"additionalProperties\": false\r\n}"
+    },
+    {
+      "uuid": "1eacad57-c810-4b5e-95dc-3fabc5f87c63",
+      "id": "bwnc",
+      "name": "EntryFailureReason",
+      "documentation": "",
+      "value": "{\r\n  \"enum\": [\r\n    \"Unknown\",\r\n    \"InvalidLoadDetails\",\r\n    \"StorageAssignmentFailure\",\r\n    \"EntryUnavailable\"\r\n  ],\r\n  \"type\": \"string\"\r\n}"
+    },
+    {
+      "uuid": "bc89c709-f8f2-4e60-b038-3b3a4af3fec0",
+      "id": "hrjf",
+      "name": "EntryResult",
+      "documentation": "",
+      "value": "{\r\n  \"type\": \"object\",\r\n  \"properties\": {\r\n    \"entryIdentifier\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    }\r\n  },\r\n  \"additionalProperties\": false\r\n}"
+    },
+    {
+      "uuid": "db7e9031-3eed-4873-838f-f0341f0a91bc",
+      "id": "5fdg",
+      "name": "ExecutionType",
+      "documentation": "",
+      "value": "{\r\n  \"enum\": [\r\n    \"Unknown\",\r\n    \"Storage\",\r\n    \"Retrieval\",\r\n    \"System\"\r\n  ],\r\n  \"type\": \"string\"\r\n}"
+    },
+    {
+      "uuid": "ae977ba1-300e-4cbe-aede-48ca23a5bbe7",
+      "id": "gggg",
+      "name": "InventoryRule",
+      "documentation": "",
+      "value": "{\r\n  \"enum\": [\r\n    \"None\",\r\n    \"Level\",\r\n    \"BalanceLevels\"\r\n  ],\r\n  \"type\": \"string\"\r\n}"
+    },
+    {
+      "uuid": "3b847239-95ca-4483-8cd0-41f195d85338",
+      "id": "bdzo",
+      "name": "LocationRule",
+      "documentation": "",
+      "value": "{\r\n  \"enum\": [\r\n    \"None\",\r\n    \"Same\",\r\n    \"PreferSame\"\r\n  ],\r\n  \"type\": \"string\"\r\n}"
+    },
+    {
+      "uuid": "8cb1f14a-a0c0-4238-9742-fe5bc12c6ee4",
+      "id": "tn53",
+      "name": "InventoryAttributes",
+      "documentation": "",
+      "value": "{\r\n  \"type\": \"object\",\r\n  \"properties\": {\r\n    \"inventoryRule\": {\r\n  \"enum\": [\r\n    \"None\",\r\n    \"Level\",\r\n    \"BalanceLevels\"\r\n  ],\r\n  \"type\": \"string\"\r\n},\r\n    \"inventoryCode\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    },\r\n    \"locationRule\": {\r\n  \"enum\": [\r\n    \"None\",\r\n    \"Same\",\r\n    \"PreferSame\"\r\n  ],\r\n  \"type\": \"string\"\r\n},\r\n    \"locationCode\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    },\r\n    \"velocity\": {\r\n      \"type\": \"integer\",\r\n      \"format\": \"int32\",\r\n      \"nullable\": true\r\n    },\r\n    \"coLocationCode\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    },\r\n    \"sortationCode\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    }\r\n  },\r\n  \"additionalProperties\": false\r\n}"
+    },
+    {
+      "uuid": "c1495f2f-14f5-463b-a250-ff108d229906",
+      "id": "dszh",
+      "name": "LoadDetails",
+      "documentation": "",
+      "value": "{\r\n  \"type\": \"object\",\r\n  \"properties\": {\r\n    \"loadType\": {\r\n      \"type\": \"integer\",\r\n      \"format\": \"int32\",\r\n      \"nullable\": true\r\n    },\r\n    \"heightInMm\": {\r\n      \"type\": \"number\",\r\n      \"format\": \"double\",\r\n      \"nullable\": true\r\n    },\r\n    \"weightInG\": {\r\n      \"type\": \"number\",\r\n      \"format\": \"double\",\r\n      \"nullable\": true\r\n    },\r\n    \"inventoryAttributes\": {\r\n        \"type\": \"object\",\r\n        \"properties\": {\r\n          \"inventoryRule\": {\r\n        \"enum\": [\r\n          \"None\",\r\n          \"Level\",\r\n          \"BalanceLevels\"\r\n        ],\r\n        \"type\": \"string\"\r\n      },\r\n          \"inventoryCode\": {\r\n            \"type\": \"string\",\r\n            \"nullable\": true\r\n          },\r\n          \"locationRule\": {\r\n        \"enum\": [\r\n          \"None\",\r\n          \"Same\",\r\n          \"PreferSame\"\r\n        ],\r\n        \"type\": \"string\"\r\n      },\r\n          \"locationCode\": {\r\n            \"type\": \"string\",\r\n            \"nullable\": true\r\n          },\r\n          \"velocity\": {\r\n            \"type\": \"integer\",\r\n            \"format\": \"int32\",\r\n            \"nullable\": true\r\n          },\r\n          \"coLocationCode\": {\r\n            \"type\": \"string\",\r\n            \"nullable\": true\r\n          },\r\n          \"sortationCode\": {\r\n            \"type\": \"string\",\r\n            \"nullable\": true\r\n          }\r\n        }\r\n      }\r\n  }\r\n}"
+    },
+    {
+      "uuid": "979495a7-5ea2-4b49-aabf-f2cebff48f1a",
+      "id": "fx26",
+      "name": "LoadIdentifier",
+      "documentation": "",
+      "value": "{\r\n  \"type\": \"object\",\r\n  \"properties\": {\r\n    \"id\": {\r\n      \"type\": \"integer\",\r\n      \"format\": \"int64\",\r\n      \"nullable\": true\r\n    },\r\n    \"externId\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    }\r\n  },\r\n  \"additionalProperties\": false\r\n}"
+    },
+    {
+      "uuid": "375de831-bc1b-4118-9b90-41a2010aae69",
+      "id": "nle4",
+      "name": "LoadSequence",
+      "documentation": "",
+      "value": "{\r\n  \"type\": \"object\",\r\n  \"properties\": {\r\n    \"externId\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    },\r\n    \"sequence\": {\r\n      \"type\": \"integer\",\r\n      \"format\": \"int32\"\r\n    }\r\n  },\r\n  \"additionalProperties\": false\r\n}"
+    },
+    {
+      "uuid": "c9265828-0d0a-460e-b3f8-c7c8c151059e",
+      "id": "xt12",
+      "name": "LoadTransferRequest",
+      "documentation": "",
+      "value": "{\r\n  \"type\": \"object\",\r\n  \"properties\": {\r\n    \"mission\": {\r\n  \"type\": \"object\",\r\n  \"properties\": {\r\n    \"externId\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    },\r\n    \"priority\": {\r\n      \"type\": \"integer\",\r\n      \"format\": \"int32\",\r\n      \"nullable\": true\r\n    }\r\n  }\r\n},\r\n    \"loadExternId\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    },\r\n    \"loadType\": {\r\n      \"type\": \"integer\",\r\n      \"format\": \"int32\",\r\n      \"nullable\": true\r\n    },\r\n    \"loadHeightInMm\": {\r\n      \"type\": \"number\",\r\n      \"format\": \"double\",\r\n      \"nullable\": true\r\n    },\r\n    \"loadWeightInG\": {\r\n      \"type\": \"number\",\r\n      \"format\": \"double\",\r\n      \"nullable\": true\r\n    },\r\n    \"sourceId\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    },\r\n    \"destinationId\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    }\r\n  }\r\n}"
+    },
+    {
+      "uuid": "32574c63-33cc-478d-88c9-4c3ec7b3b954",
+      "id": "bupl",
+      "name": "LocationDetails",
+      "documentation": "",
+      "value": "{\r\n  \"type\": \"object\",\r\n  \"properties\": {\r\n    \"id\": {\r\n      \"type\": \"integer\",\r\n      \"format\": \"int64\"\r\n    },\r\n    \"externId\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    },\r\n    \"level\": {\r\n      \"type\": \"integer\",\r\n      \"format\": \"int32\"\r\n    }\r\n  },\r\n  \"additionalProperties\": false\r\n}"
+    },
+    {
+      "uuid": "3eaf0cd9-4a8c-413b-ac7a-2629ce3e4a76",
+      "id": "jbq8",
+      "name": "MissionAttributes",
+      "documentation": "",
+      "value": "{\r\n  \"type\": \"object\",\r\n  \"properties\": {\r\n    \"externId\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    },\r\n    \"priority\": {\r\n      \"type\": \"integer\",\r\n      \"format\": \"int32\",\r\n      \"nullable\": true\r\n    }\r\n  },\r\n  \"additionalProperties\": false\r\n}"
+    },
+    {
+      "uuid": "dd8cff00-c5d5-442b-88e6-18ddc6259845",
+      "id": "328o",
+      "name": "MissionDetails",
+      "documentation": "",
+      "value": "{\r\n  \"type\": \"object\",\r\n  \"properties\": {\r\n    \"id\": {\r\n      \"type\": \"integer\",\r\n      \"format\": \"int64\"\r\n    },\r\n    \"externId\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    },\r\n    \"type\": {\r\n      \"$ref\": \"#/components/schemas/ExecutionType\"\r\n    },\r\n    \"tasks\": {\r\n      \"type\": \"array\",\r\n      \"items\": {\r\n        \"$ref\": \"#/components/schemas/MissionTask\"\r\n      },\r\n      \"nullable\": true\r\n    }\r\n  },\r\n  \"additionalProperties\": false\r\n}"
+    },
+    {
+      "uuid": "905c2f88-46c6-4aa0-ab91-1d2cb4bebf94",
+      "id": "0dqn",
+      "name": "MissionIdentifier",
+      "documentation": "",
+      "value": "{\r\n  \"type\": \"object\",\r\n  \"properties\": {\r\n    \"id\": {\r\n      \"type\": \"integer\",\r\n      \"format\": \"int64\",\r\n      \"nullable\": true\r\n    },\r\n    \"externId\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    }\r\n  },\r\n  \"additionalProperties\": false\r\n}"
+    },
+    {
+      "uuid": "c521fe45-9608-442f-ae65-235ec71e168c",
+      "id": "53ve",
+      "name": "MissionTask",
+      "documentation": "",
+      "value": "{\r\n  \"type\": \"object\",\r\n  \"properties\": {\r\n    \"taskId\": {\r\n      \"type\": \"integer\",\r\n      \"format\": \"int32\"\r\n    },\r\n    \"faulted\": {\r\n      \"type\": \"boolean\"\r\n    },\r\n    \"cancelled\": {\r\n      \"type\": \"boolean\"\r\n    },\r\n    \"loadId\": {\r\n      \"type\": \"integer\",\r\n      \"format\": \"int64\",\r\n      \"nullable\": true\r\n    },\r\n    \"loadExternId\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    },\r\n    \"sourceLocationId\": {\r\n      \"type\": \"integer\",\r\n      \"format\": \"int64\",\r\n      \"nullable\": true\r\n    },\r\n    \"destinationLocationId\": {\r\n      \"type\": \"integer\",\r\n      \"format\": \"int64\",\r\n      \"nullable\": true\r\n    }\r\n  },\r\n  \"additionalProperties\": false\r\n}"
+    },
+    {
+      "uuid": "d875f8c1-d22e-443a-9e56-3403af5322fc",
+      "id": "uwn1",
+      "name": "MovuHealth",
+      "documentation": "",
+      "value": "{\r\n  \"type\": \"object\",\r\n  \"properties\": {\r\n    \"apiStatus\": {\r\n      \"$ref\": \"#/components/schemas/MovuHealthStatus\"\r\n    },\r\n    \"healthChecks\": {\r\n      \"type\": \"array\",\r\n      \"items\": {\r\n        \"$ref\": \"#/components/schemas/MovuHealthCheck\"\r\n      },\r\n      \"nullable\": true\r\n    }\r\n  },\r\n  \"additionalProperties\": false\r\n}"
+    },
+    {
+      "uuid": "92ae90b3-c644-4771-baa1-353908dfe481",
+      "id": "6xi9",
+      "name": "MovuHealthCheck",
+      "documentation": "",
+      "value": "{\r\n  \"type\": \"object\",\r\n  \"properties\": {\r\n    \"name\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    },\r\n    \"status\": {\r\n      \"$ref\": \"#/components/schemas/MovuHealthStatus\"\r\n    }\r\n  },\r\n  \"additionalProperties\": false\r\n}"
+    },
+    {
+      "uuid": "cae941dc-476d-45c2-a545-8aa0a83773d2",
+      "id": "dnao",
+      "name": "MovuHealthStatus",
+      "documentation": "",
+      "value": "{\r\n  \"enum\": [\r\n    \"Unhealthy\",\r\n    \"Degraded\",\r\n    \"Healthy\"\r\n  ],\r\n  \"type\": \"string\"\r\n}"
+    },
+    {
+      "uuid": "37325215-21ef-49c3-a97f-3da352d1b15a",
+      "id": "mv6b",
+      "name": "MovuTaskState",
+      "documentation": "",
+      "value": "{\r\n  \"enum\": [\r\n    \"Unknown\",\r\n    \"Pending\",\r\n    \"Executing\",\r\n    \"Retrieved\",\r\n    \"Completed\"\r\n  ],\r\n  \"type\": \"string\"\r\n}"
+    },
+    {
+      "uuid": "e2ea8ecd-3d2d-4376-b811-fd446368428f",
+      "id": "r7sj",
+      "name": "ProblemDetails",
+      "documentation": "",
+      "value": "{\r\n  \"type\": \"object\",\r\n  \"properties\": {\r\n    \"type\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    },\r\n    \"title\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    },\r\n    \"status\": {\r\n      \"type\": \"integer\",\r\n      \"format\": \"int32\",\r\n      \"nullable\": true\r\n    },\r\n    \"detail\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    },\r\n    \"instance\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    }\r\n  },\r\n  \"additionalProperties\": { }\r\n}"
+    },
+    {
+      "uuid": "38b7b1f8-c81c-4171-813c-e3e857973cdc",
+      "id": "dmh5",
+      "name": "RequestedLoad",
+      "documentation": "",
+      "value": "{\r\n  \"type\": \"object\",\r\n  \"properties\": {\r\n    \"externId\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    },\r\n    \"loadType\": {\r\n      \"type\": \"integer\",\r\n      \"format\": \"int32\",\r\n      \"nullable\": true\r\n    },\r\n    \"heightInMm\": {\r\n      \"type\": \"number\",\r\n      \"format\": \"double\",\r\n      \"nullable\": true\r\n    },\r\n    \"weightInG\": {\r\n      \"type\": \"number\",\r\n      \"format\": \"double\",\r\n      \"nullable\": true\r\n    },\r\n    \"inventoryAttributes\": {\r\n        \"type\": \"object\",\r\n        \"properties\": {\r\n          \"inventoryRule\": {\r\n        \"enum\": [\r\n          \"None\",\r\n          \"Level\",\r\n          \"BalanceLevels\"\r\n        ],\r\n        \"type\": \"string\"\r\n      },\r\n          \"inventoryCode\": {\r\n            \"type\": \"string\",\r\n            \"nullable\": true\r\n          },\r\n          \"locationRule\": {\r\n        \"enum\": [\r\n          \"None\",\r\n          \"Same\",\r\n          \"PreferSame\"\r\n        ],\r\n        \"type\": \"string\"\r\n      },\r\n          \"locationCode\": {\r\n            \"type\": \"string\",\r\n            \"nullable\": true\r\n          },\r\n          \"velocity\": {\r\n            \"type\": \"integer\",\r\n            \"format\": \"int32\",\r\n            \"nullable\": true\r\n          },\r\n          \"coLocationCode\": {\r\n            \"type\": \"string\",\r\n            \"nullable\": true\r\n          },\r\n          \"sortationCode\": {\r\n            \"type\": \"string\",\r\n            \"nullable\": true\r\n          }\r\n        }\r\n      }\r\n  },\r\n  \"additionalProperties\": false\r\n}"
+    },
+    {
+      "uuid": "224810c5-dcf2-4259-87f7-c20834ae6dd9",
+      "id": "q1dc",
+      "name": "RetrievalRequest",
+      "documentation": "",
+      "value": "{\r\n  \"type\": \"object\",\r\n  \"properties\": {\r\n    \"mission\": {\r\n        \"type\": \"object\",\r\n        \"properties\": {\r\n          \"externId\": {\r\n            \"type\": \"string\",\r\n            \"nullable\": true\r\n          },\r\n          \"priority\": {\r\n            \"type\": \"integer\",\r\n            \"format\": \"int32\",\r\n            \"nullable\": true\r\n          }\r\n        }\r\n      },\r\n    \"retrievalType\": {\r\n        \"enum\": [\r\n          \"Retrieval\",\r\n          \"Forecast\",\r\n          \"ReWarehouse\"\r\n        ],\r\n        \"type\": \"string\"\r\n      },\r\n    \"loads\": {\r\n      \"type\": \"array\",\r\n      \"items\": {\r\n          \"type\": \"object\",\r\n          \"properties\": {\r\n            \"externId\": {\r\n              \"type\": \"string\",\r\n              \"nullable\": true\r\n            },\r\n            \"sequence\": {\r\n              \"type\": \"integer\",\r\n              \"format\": \"int32\"\r\n            }\r\n          }\r\n        },\r\n      \"nullable\": true\r\n    },\r\n    \"destinations\": {\r\n      \"type\": \"array\",\r\n      \"items\": {\r\n        \"type\": \"string\"\r\n      },\r\n      \"nullable\": true\r\n    }\r\n  }\r\n}\r\n"
+    },
+    {
+      "uuid": "6455ca07-76ef-47b2-a1de-6bbff56278f1",
+      "id": "t3fj",
+      "name": "RetrievalType",
+      "documentation": "",
+      "value": "{\r\n  \"enum\": [\r\n    \"Retrieval\",\r\n    \"Forecast\",\r\n    \"ReWarehouse\"\r\n  ],\r\n  \"type\": \"string\"\r\n}"
+    },
+    {
+      "uuid": "6a4e9ddf-06dc-43b0-8255-4e83ab083457",
+      "id": "3m4x",
+      "name": "StoreLoadRequest",
+      "documentation": "",
+      "value": "{\r\n  \"type\": \"object\",\r\n  \"properties\": {\r\n    \"mission\": {\r\n  \"type\": \"object\",\r\n      \"properties\": {\r\n        \"externId\": {\r\n          \"type\": \"string\",\r\n          \"nullable\": true\r\n        },\r\n        \"priority\": {\r\n          \"type\": \"integer\",\r\n          \"format\": \"int32\",\r\n          \"nullable\": true\r\n        }\r\n      }\r\n    },\r\n    \"requestedLoad\": {\r\n          \"type\": \"object\",\r\n          \"properties\": {\r\n            \"externId\": {\r\n              \"type\": \"string\",\r\n              \"nullable\": true\r\n            },\r\n            \"loadType\": {\r\n              \"type\": \"integer\",\r\n              \"format\": \"int32\",\r\n              \"nullable\": true\r\n            },\r\n            \"heightInMm\": {\r\n              \"type\": \"number\",\r\n              \"format\": \"double\",\r\n              \"nullable\": true\r\n            },\r\n            \"weightInG\": {\r\n              \"type\": \"number\",\r\n              \"format\": \"double\",\r\n              \"nullable\": true\r\n            },\r\n            \"inventoryAttributes\": {\r\n              \"type\": \"object\",\r\n              \"properties\": {\r\n                \"inventoryRule\": {\r\n              \"enum\": [\r\n                \"None\",\r\n                \"Level\",\r\n                \"BalanceLevels\"\r\n              ],\r\n              \"type\": \"string\"\r\n            },\r\n                \"inventoryCode\": {\r\n                  \"type\": \"string\",\r\n                  \"nullable\": true\r\n                },\r\n                \"locationRule\": {\r\n              \"enum\": [\r\n                \"None\",\r\n                \"Same\",\r\n                \"PreferSame\"\r\n              ],\r\n              \"type\": \"string\"\r\n            },\r\n                \"locationCode\": {\r\n                  \"type\": \"string\",\r\n                  \"nullable\": true\r\n                },\r\n                \"velocity\": {\r\n                  \"type\": \"integer\",\r\n                  \"format\": \"int32\",\r\n                  \"nullable\": true\r\n                },\r\n                \"coLocationCode\": {\r\n                  \"type\": \"string\",\r\n                  \"nullable\": true\r\n                },\r\n                \"sortationCode\": {\r\n                  \"type\": \"string\",\r\n                  \"nullable\": true\r\n                }\r\n              }\r\n            }\r\n          }\r\n\r\n          },\r\n\r\n    \"sourceId\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    }\r\n  }\r\n\r\n}"
+    },
+    {
+      "uuid": "f4d34ee0-3ac0-4650-ac72-61413700f573",
+      "id": "qfmr",
+      "name": "TaskDetails",
+      "documentation": "",
+      "value": "{\r\n  \"type\": \"object\",\r\n  \"properties\": {\r\n    \"id\": {\r\n      \"type\": \"integer\",\r\n      \"format\": \"int32\"\r\n    },\r\n    \"state\": {\r\n      \"$ref\": \"#/components/schemas/MovuTaskState\"\r\n    },\r\n    \"sequenceId\": {\r\n      \"type\": \"integer\",\r\n      \"format\": \"int32\"\r\n    },\r\n    \"faulted\": {\r\n      \"type\": \"boolean\"\r\n    },\r\n    \"cancelled\": {\r\n      \"type\": \"boolean\"\r\n    },\r\n    \"load\": {\r\n      \"$ref\": \"#/components/schemas/TaskLoad\"\r\n    },\r\n    \"source\": {\r\n      \"$ref\": \"#/components/schemas/LocationDetails\"\r\n    },\r\n    \"destination\": {\r\n      \"$ref\": \"#/components/schemas/LocationDetails\"\r\n    }\r\n  },\r\n  \"additionalProperties\": false\r\n}"
+    },
+    {
+      "uuid": "5e5cc39b-2b51-4479-bb59-45dec126e766",
+      "id": "wck1",
+      "name": "TaskLoad",
+      "documentation": "",
+      "value": "{\r\n  \"type\": \"object\",\r\n  \"properties\": {\r\n    \"id\": {\r\n      \"type\": \"integer\",\r\n      \"format\": \"int64\"\r\n    },\r\n    \"externId\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    }\r\n  },\r\n  \"additionalProperties\": false\r\n}"
+    },
+    {
+      "uuid": "b617a9c5-4db1-4b65-acce-0f30c75a077d",
+      "id": "q11p",
+      "name": "MissionIDBucket",
+      "documentation": "",
+      "value": "{\n  \"MissionId01\" : 1,\n  \"MissionId02\" : 2,\n  \"MissionId03\" : 3,\n  \"MissionId04\" : 4,\n  \"MissionId05\" : 5,\n  \"MissionId06\" : 6,\n  \"MissionId07\" : 7,\n  \"MissionId08\" : 8,\n  \"MissionId09\" : 9\n}"
+    },
+    {
+      "uuid": "f681f46e-4cc5-4c9b-adca-daca3aac0b82",
+      "id": "b5g4",
+      "name": "TaskIDBucket",
+      "documentation": "",
+      "value": "{\n  \"MissionId01\" : 13,\n  \"MissionId02\" : 24,\n  \"MissionId03\" : 35,\n  \"MissionId04\" : 47,\n  \"MissionId05\" : 58,\n  \"MissionId06\" : 66,\n  \"MissionId07\" : 78,\n  \"MissionId08\" : 82,\n  \"MissionId09\" : 91\n}"
+    }
+  ],
+  "callbacks": [
+    {
+      "uuid": "abcda2fb-00e0-4fa3-a2be-bc1157815d40",
+      "id": "9psi",
+      "uri": "http://localhost:3006//movu-api/outbound-callbacks/v1/callback-event",
+      "name": "LoadEjectedPayloadTransfer",
+      "documentation": "",
+      "method": "post",
+      "headers": [],
+      "bodyType": "INLINE",
+      "body": "{\r\n  \"EventId\": \"{{faker 'string.uuid'}}\",\r\n  \r\n  \"Payload\": {\r\n    \r\n    \"PayloadType\":\"LoadEjectedPayload\",\r\n    \r\n    \"DropLocation\":\"LiftDrop1\",\r\n    \r\n    \"LoadExternId\": \"{{body 'loadExternId'}}\",\r\n    \r\n    \"MissionExternId\":\"{{body 'mission.externId'}}\",\r\n    \r\n    \"MissionId\": \"{{data 'MissionIDBucket' (body 'mission.externId')}}\",\r\n    \r\n    \"TaskId\":  \"{{data 'TaskIDBucket' (body 'mission.externId')}}\"\r\n    \r\n  },\r\n  \r\n  \"TimeStamp\": \"{{now}}\"\r\n}",
+      "databucketID": "",
+      "filePath": "",
+      "sendFileAsBody": true
+    },
+    {
+      "uuid": "ed09683e-6fa0-486d-af16-eefa5b21702f",
+      "id": "uzud",
+      "uri": "http://localhost:3006//movu-api/outbound-callbacks/v1/callback-event",
+      "name": "LoadEjectedPayloadStorage",
+      "documentation": "",
+      "method": "post",
+      "headers": [],
+      "bodyType": "INLINE",
+      "body": "{\r\n  \"EventId\": \"{{faker 'string.uuid'}}\",\r\n  \r\n  \"Payload\": {\r\n    \r\n    \"PayloadType\":\"LoadEjectedPayload\",\r\n    \r\n    \"DropLocation\":\"LiftDrop1\",\r\n    \r\n    \"LoadExternId\": \"{{body 'requestedLoad.loadExternId'}}\",\r\n    \r\n    \"MissionExternId\":\"{{body 'mission.externId'}}\",\r\n    \r\n    \"MissionId\": \"{{data 'MissionIDBucket' (body 'mission.externId')}}\",\r\n    \r\n    \"TaskId\":  \"{{data 'TaskIDBucket' (body 'mission.externId')}}\"\r\n    \r\n  },\r\n  \r\n  \"TimeStamp\": \"{{now}}\"\r\n}",
+      "databucketID": "",
+      "filePath": "",
+      "sendFileAsBody": true
+    },
+    {
+      "uuid": "60d3673c-a44e-4257-b96c-d9f36f732de6",
+      "id": "0rh1",
+      "uri": "http://localhost:3006//movu-api/outbound-callbacks/v1/callback-event",
+      "name": "LoadEjectedPayloadRetrieval",
+      "documentation": "",
+      "method": "post",
+      "headers": [],
+      "bodyType": "INLINE",
+      "body": "{\r\n  \"EventId\": \"{{faker 'string.uuid'}}\",\r\n  \r\n  \"Payload\": {\r\n    \r\n    \"PayloadType\":\"LoadEjectedPayload\",\r\n    \r\n    \"DropLocation\":\"LiftDrop1\",\r\n    \r\n    \"LoadExternId\": \"{{body '$.loads[0].externId'}}\",\r\n    \r\n    \"MissionExternId\":\"{{body 'mission.externId'}}\",\r\n    \r\n    \"MissionId\": \"{{data 'MissionIDBucket' (body 'mission.externId')}}\",\r\n    \r\n    \"TaskId\":  \"{{data 'TaskIDBucket' (body 'mission.externId')}}\"\r\n  },\r\n  \r\n  \"TimeStamp\": \"{{now}}\"\r\n}",
+      "databucketID": "",
+      "filePath": "",
+      "sendFileAsBody": true
+    },
+    {
+      "uuid": "a0c6e959-38ce-4454-a1a5-0605c327b2f5",
+      "id": "uf0t",
+      "uri": "http://localhost:3006//movu-api/outbound-callbacks/v1/callback-event",
+      "name": "RetrievalCompletedPayload",
+      "documentation": "",
+      "method": "post",
+      "headers": [],
+      "bodyType": "INLINE",
+      "body": "{\r\n  \"EventId\": \"{{faker 'string.uuid'}}\",\r\n  \r\n  \"Payload\": {\r\n    \r\n    \"PayloadType\":\"RetrievalCompletedPayload\",\r\n    \r\n    \"DropLocation\":\"LiftDrop1\",\r\n    \r\n    \"LoadExternId\": \"{{body '$.loads[0].externId'}}\",\r\n    \r\n    \"MissionExternId\":\"{{body 'mission.externId'}}\",\r\n    \r\n    \"MissionId\": \"{{data 'MissionIDBucket' (body 'mission.externId')}}\",\r\n    \r\n    \"TaskId\":  \"{{data 'TaskIDBucket' (body 'mission.externId')}}\"\r\n  },\r\n  \r\n  \"TimeStamp\": \"{{now}}\"\r\n}",
+      "databucketID": "",
+      "filePath": "",
+      "sendFileAsBody": true
+    },
+    {
+      "uuid": "ead45977-31cc-465a-b23f-32fb05232ed7",
+      "id": "eort",
+      "uri": "http://localhost:3006//movu-api/outbound-callbacks/v1/callback-event",
+      "name": "RetrievalFaultedPayload",
+      "documentation": "",
+      "method": "post",
+      "headers": [],
+      "bodyType": "INLINE",
+      "body": "{\r\n  \"EventId\": \"{{faker 'string.uuid'}}\",\r\n  \r\n  \"Payload\": {\r\n    \r\n    \"PayloadType\":\"RetrievalFaultedPayload\",\r\n    \r\n    \"LoadExternId\": \"{{body '$.loads[0].externId'}}\",\r\n    \r\n    \"MissionExternId\":\"{{body 'mission.externId'}}\",\r\n    \r\n    \"MissionId\": \"{{data 'MissionIDBucket' (body 'mission.externId')}}\",\r\n    \r\n    \"TaskId\":  \"{{data 'TaskIDBucket' (body 'mission.externId')}}\"\r\n    \r\n  },\r\n  \r\n  \"TimeStamp\": \"{{now}}\"\r\n}",
+      "databucketID": "",
+      "filePath": "",
+      "sendFileAsBody": true
+    },
+    {
+      "uuid": "49f9e3dd-b40e-4049-b113-da0e3e7236e8",
+      "id": "10lv",
+      "uri": "http://localhost:3006//movu-api/outbound-callbacks/v1/callback-event",
+      "name": "RestrievalStartedPayload",
+      "documentation": "",
+      "method": "post",
+      "headers": [],
+      "bodyType": "INLINE",
+      "body": "{\r\n  \"EventId\": \"{{faker 'string.uuid'}}\",\r\n  \r\n  \"Payload\": {\r\n    \r\n    \"PayloadType\":\"RestrievalStartedPayload\",\r\n    \r\n    \"LoadExternId\": \"{{body '$.loads[0].externId'}}\",\r\n    \r\n    \"MissionExternId\":\"{{body 'mission.externId'}}\",\r\n    \r\n    \"MissionId\": \"{{data 'MissionIDBucket' (body 'mission.externId')}}\",\r\n    \r\n    \"TaskId\":  \"{{data 'TaskIDBucket' (body 'mission.externId')}}\"\r\n    \r\n  },\r\n  \r\n  \"TimeStamp\": \"{{now}}\"\r\n}",
+      "databucketID": "",
+      "filePath": "",
+      "sendFileAsBody": true
+    },
+    {
+      "uuid": "dcf781cd-3d0a-4680-a69a-92fc93186a1d",
+      "id": "cw43",
+      "uri": "http://localhost:3006//movu-api/outbound-callbacks/v1/callback-event",
+      "name": "StorageCompletedPayload",
+      "documentation": "",
+      "method": "post",
+      "headers": [],
+      "bodyType": "INLINE",
+      "body": "{\r\n  \"EventId\": \"{{faker 'string.uuid'}}\",\r\n  \r\n  \"Payload\": {\r\n    \r\n    \"PayloadType\":\"StorageCompletedPayload\",\r\n    \r\n    \"LoadExternId\": \"{{body 'requestedLoad.externId'}}\",\r\n    \r\n    \"MissionExternId\":\"{{body 'mission.externId'}}\",\r\n    \r\n    \"MissionId\": \"{{data 'MissionIDBucket' (body 'mission.externId')}}\",\r\n    \r\n    \"TaskId\":  \"{{data 'TaskIDBucket' (body 'mission.externId')}}\"\r\n  },\r\n  \r\n  \"TimeStamp\": \"{{now}}\"\r\n}",
+      "databucketID": "",
+      "filePath": "",
+      "sendFileAsBody": true
+    },
+    {
+      "uuid": "0b125134-11f8-4e3d-a337-5de9daaa9cf8",
+      "id": "9kis",
+      "uri": "http://localhost:3006//movu-api/outbound-callbacks/v1/callback-event",
+      "name": "StorageFaultedPayload",
+      "documentation": "",
+      "method": "post",
+      "headers": [],
+      "bodyType": "INLINE",
+      "body": "{\r\n  \"EventId\": \"{{faker 'string.uuid'}}\",\r\n  \r\n  \"Payload\": {\r\n    \r\n    \"PayloadType\":\"StorageFaultedPayload\",\r\n    \r\n    \"LoadExternId\": \"{{body 'requestedLoad.externId'}}\",\r\n    \r\n    \"MissionExternId\":\"{{body 'mission.externId'}}\",\r\n    \r\n    \"MissionId\": \"{{data 'MissionIDBucket' (body 'mission.externId')}}\",\r\n    \r\n    \"TaskId\":  \"{{data 'TaskIDBucket' (body 'mission.externId')}}\"\r\n  },\r\n  \r\n  \"TimeStamp\": \"{{now}}\"\r\n}",
+      "databucketID": "",
+      "filePath": "",
+      "sendFileAsBody": true
+    },
+    {
+      "uuid": "e5d6375f-fc35-4ff3-974d-1698b2d5abeb",
+      "id": "p7f3",
+      "uri": "http://localhost:3006//movu-api/outbound-callbacks/v1/callback-event",
+      "name": "StorageStartedPayload ",
+      "documentation": "",
+      "method": "post",
+      "headers": [],
+      "bodyType": "INLINE",
+      "body": "{\r\n  \"EventId\": \"{{faker 'string.uuid'}}\",\r\n  \r\n  \"Payload\": {\r\n    \r\n    \"PayloadType\":\"StorageStartedPayload \",\r\n    \r\n    \"LoadExternId\": \"{{body 'requestedLoad.externId'}}\",\r\n    \r\n    \"MissionExternId\":\"{{body 'mission.externId'}}\",\r\n    \r\n    \"MissionId\": \"{{data 'MissionIDBucket' (body 'mission.externId')}}\",\r\n    \r\n    \"TaskId\":  \"{{data 'TaskIDBucket' (body 'mission.externId')}}\"\r\n  },\r\n  \r\n  \"TimeStamp\": \"{{now}}\"\r\n}",
+      "databucketID": "",
+      "filePath": "",
+      "sendFileAsBody": true
+    },
+    {
+      "uuid": "368168f0-028d-41e0-a723-f310ab4eb3db",
+      "id": "ysrq",
+      "uri": "http://localhost:3006//movu-api/outbound-callbacks/v1/callback-event",
+      "name": "TransferCompletedPayload",
+      "documentation": "",
+      "method": "post",
+      "headers": [],
+      "bodyType": "INLINE",
+      "body": "{\r\n  \"EventId\": \"{{faker 'string.uuid'}}\",\r\n  \r\n  \"Payload\": {\r\n    \r\n    \"PayloadType\":\"TransferCompletedPayload\",\r\n    \r\n    \"DropLocation\":\"LiftDrop1\",\r\n    \r\n    \"LoadExternId\": \"{{body 'loadExternId'}}\",\r\n    \r\n    \"MissionExternId\":\"{{body 'mission.externId'}}\",\r\n    \r\n    \"MissionId\": \"{{data 'MissionIDBucket' (body 'mission.externId')}}\",\r\n    \r\n    \"TaskId\":  \"{{data 'TaskIDBucket' (body 'mission.externId')}}\"\r\n    \r\n  },\r\n  \r\n  \"TimeStamp\": \"{{now}}\"\r\n}",
+      "databucketID": "",
+      "filePath": "",
+      "sendFileAsBody": true
+    },
+    {
+      "uuid": "ca75a636-2976-4128-8671-9888a2a16415",
+      "id": "vc4j",
+      "uri": "http://localhost:3006//movu-api/outbound-callbacks/v1/callback-event",
+      "name": "TransferFaultedPayload",
+      "documentation": "",
+      "method": "post",
+      "headers": [],
+      "bodyType": "INLINE",
+      "body": "{\r\n  \"EventId\": \"{{faker 'string.uuid'}}\",\r\n  \r\n  \"Payload\": {\r\n    \r\n    \"PayloadType\":\"TransferFaultedPayload\",\r\n    \r\n    \"DropLocation\":\"LiftDrop1\",\r\n    \r\n    \"LoadExternId\": \"{{body 'loadExternId'}}\",\r\n    \r\n    \"MissionExternId\":\"{{body 'mission.externId'}}\",\r\n    \r\n    \"MissionId\": \"{{data 'MissionIDBucket' (body 'mission.externId')}}\",\r\n    \r\n    \"TaskId\":  \"{{data 'TaskIDBucket' (body 'mission.externId')}}\"\r\n    \r\n  },\r\n  \r\n  \"TimeStamp\": \"{{now}}\"\r\n}",
+      "databucketID": "",
+      "filePath": "",
+      "sendFileAsBody": true
+    },
+    {
+      "uuid": "b03c68ff-e165-40bf-a024-d1a118f6e30a",
+      "id": "vnrq",
+      "uri": "http://localhost:3006//movu-api/outbound-callbacks/v1/callback-event",
+      "name": "TransferStartedPayload",
+      "documentation": "",
+      "method": "post",
+      "headers": [],
+      "bodyType": "INLINE",
+      "body": "{\r\n  \"EventId\": \"{{faker 'string.uuid'}}\",\r\n  \r\n  \"Payload\": {\r\n    \r\n    \"PayloadType\":\"TransferStartedPayload\",\r\n    \r\n    \"DropLocation\":\"LiftDrop1\",\r\n    \r\n    \"LoadExternId\": \"{{body 'loadExternId'}}\",\r\n    \r\n    \"MissionExternId\":\"{{body 'mission.externId'}}\",\r\n    \r\n    \"MissionId\": \"{{data 'MissionIDBucket' (body 'mission.externId')}}\",\r\n    \r\n    \"TaskId\":  \"{{data 'TaskIDBucket' (body 'mission.externId')}}\"\r\n    \r\n  },\r\n  \r\n  \"TimeStamp\": \"{{now}}\"\r\n}",
+      "databucketID": "",
+      "filePath": "",
+      "sendFileAsBody": true
+    }
+  ]
+}

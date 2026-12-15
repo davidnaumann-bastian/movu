@@ -1,0 +1,1263 @@
+{
+  "uuid": "036e7f15-ab70-42ae-bf8a-6669204de5b1",
+  "lastMigration": 33,
+  "name": "Bastian Movu API lift v1",
+  "endpointPrefix": "",
+  "latency": 0,
+  "port": 3064,
+  "hostname": "",
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "9c1d2eeb-7a0c-4f97-8df4-bf67c7a0800f",
+      "type": "http",
+      "documentation": "TODO",
+      "method": "post",
+      "endpoint": "movu-api/lift/v1/lift-moved",
+      "responses": [
+        {
+          "uuid": "9acdb24b-bca3-4b09-bbeb-3421aa69295d",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "OK",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "634048fe-4904-4f30-aa60-0313bc555520",
+          "body": "{\n  \"type\": \"\",\n  \"title\": \"\",\n  \"status\": {{faker 'number.int' max=99999}},\n  \"detail\": \"\",\n  \"instance\": \"\",\n  \"errors\": {}\n}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "Bad Request",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "58dbf8ef-7cbd-45aa-984b-5db5d0780ddb",
+          "body": "\"\"",
+          "latency": 0,
+          "statusCode": 422,
+          "label": "Unprocessable Entity",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "8e2216f3-c9e8-444a-b265-97493f7e01de",
+          "body": "{\n  \"type\": \"\",\n  \"title\": \"\",\n  \"status\": {{faker 'number.int' max=99999}},\n  \"detail\": \"\",\n  \"instance\": \"\"\n}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "Internal Server Error",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "939bb7d3-7d19-4218-a5db-0093e4adea45",
+      "type": "http",
+      "documentation": "TODO",
+      "method": "post",
+      "endpoint": "movu-api/lift/v1/mission-result",
+      "responses": [
+        {
+          "uuid": "a0c298f8-c1e1-4dce-8499-14e523d9ee2a",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "OK",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "7ed106f9-a355-4462-9fc8-757b5f8b9b5e",
+          "body": "{\n  \"type\": \"\",\n  \"title\": \"\",\n  \"status\": {{faker 'number.int' max=99999}},\n  \"detail\": \"\",\n  \"instance\": \"\",\n  \"errors\": {}\n}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "Bad Request",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "c5edcf43-718d-4f14-b05b-87f3a185bdd3",
+          "body": "\"\"",
+          "latency": 0,
+          "statusCode": 422,
+          "label": "Unprocessable Entity",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "0f66af27-cb58-40e2-a499-2d9764361968",
+          "body": "{\n  \"type\": \"\",\n  \"title\": \"\",\n  \"status\": {{faker 'number.int' max=99999}},\n  \"detail\": \"\",\n  \"instance\": \"\"\n}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "Internal Server Error",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "63f3e48d-3448-44e0-8ecf-64f3b0090770",
+      "type": "http",
+      "documentation": "TODO",
+      "method": "post",
+      "endpoint": "movu-api/lift/v1/mission-validation",
+      "responses": [
+        {
+          "uuid": "f74ac326-c3c8-4e2e-8f31-981fbe4e6688",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "OK",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "5503c629-6562-402d-9b77-75a5fb1b9417",
+          "body": "{\n  \"type\": \"\",\n  \"title\": \"\",\n  \"status\": {{faker 'number.int' max=99999}},\n  \"detail\": \"\",\n  \"instance\": \"\",\n  \"errors\": {}\n}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "Bad Request",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "4c4587c9-825d-4689-bbee-bd67aa91f5e9",
+          "body": "\"\"",
+          "latency": 0,
+          "statusCode": 422,
+          "label": "Unprocessable Entity",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "f97de49f-f128-4567-bbea-59806045df26",
+          "body": "{\n  \"type\": \"\",\n  \"title\": \"\",\n  \"status\": {{faker 'number.int' max=99999}},\n  \"detail\": \"\",\n  \"instance\": \"\"\n}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "Internal Server Error",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "8fa056f1-1f78-43f9-989b-e5af9a3a92fa",
+      "type": "http",
+      "documentation": "Gets the api health",
+      "method": "get",
+      "endpoint": "movu-api/lift/v1/health",
+      "responses": [
+        {
+          "uuid": "2ece3061-2206-4ed2-a93f-76d6c754455d",
+          "body": "{\n  \"apiStatus\": \"Healthy\",\n  \"healthChecks\": [\n    {\n      \"name\": \"mock-lift-api\",\n      \"status\": \"Healthy\"\n    }\n  ]\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "OK",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "5b88090f-9e64-414a-9e41-0eaaeb6bfe3e",
+          "body": "{\n  \"type\": \"\",\n  \"title\": \"\",\n  \"status\": {{faker 'number.int' max=99999}},\n  \"detail\": \"\",\n  \"instance\": \"\"\n}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "Internal Server Error",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "7e25b751-9a26-421f-a06f-cad9e7265c37",
+          "body": "",
+          "latency": 0,
+          "statusCode": 503,
+          "label": "Service Unavailable",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "af702955-9bcc-47d9-8400-c94d41fec3f3",
+      "type": "http",
+      "documentation": "TODO",
+      "method": "post",
+      "endpoint": "movu-api/lift/v1/lift-load-moved",
+      "responses": [
+        {
+          "uuid": "18f95c56-5f34-493a-b403-efd3b2a5a97d",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "OK",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "3592c989-00bc-4f15-a5f0-e456666944cd",
+          "body": "{\n  \"type\": \"\",\n  \"title\": \"\",\n  \"status\": {{faker 'number.int' max=99999}},\n  \"detail\": \"\",\n  \"instance\": \"\",\n  \"errors\": {}\n}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "Bad Request",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "cd1d725a-ee24-41d3-8090-5db9833a4b7b",
+          "body": "{\n  \"reason\": \"{{oneOf 'Fault' 'Hold'}}\",\n  \"message\": \"\"\n}",
+          "latency": 0,
+          "statusCode": 422,
+          "label": "Unprocessable Entity",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "c3211b68-ed27-4d5d-bd8f-c7a14f3c4979",
+          "body": "{\n  \"type\": \"\",\n  \"title\": \"\",\n  \"status\": {{faker 'number.int' max=99999}},\n  \"detail\": \"\",\n  \"instance\": \"\"\n}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "Internal Server Error",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "26d9cf63-4116-4bd8-8bbc-059049620b9a",
+      "type": "http",
+      "documentation": "TODO",
+      "method": "post",
+      "endpoint": "movu-api/lift/v1/lift-state-changed",
+      "responses": [
+        {
+          "uuid": "3125a953-9509-4397-93dd-8a129406dfed",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "OK",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "41095215-deb3-4fe0-95b4-154d5c313152",
+          "body": "{\n  \"type\": \"\",\n  \"title\": \"\",\n  \"status\": {{faker 'number.int' max=99999}},\n  \"detail\": \"\",\n  \"instance\": \"\",\n  \"errors\": {}\n}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "Bad Request",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "4a27ce33-d746-41e8-b935-6439f36b9612",
+          "body": "{\n  \"reason\": \"{{oneOf 'Fault' 'Hold'}}\",\n  \"message\": \"\"\n}",
+          "latency": 0,
+          "statusCode": 422,
+          "label": "Unprocessable Entity",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "47d23c0f-dc0d-458c-9de7-e00640b8930d",
+          "body": "{\n  \"type\": \"\",\n  \"title\": \"\",\n  \"status\": {{faker 'number.int' max=99999}},\n  \"detail\": \"\",\n  \"instance\": \"\"\n}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "Internal Server Error",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "bcb9c2c6-14f8-451c-9997-9dbc977ac31c",
+      "type": "http",
+      "documentation": "TODO",
+      "method": "post",
+      "endpoint": "movu-api/lift/v1/lift-status-update",
+      "responses": [
+        {
+          "uuid": "16f35f8a-d0aa-44f6-bc54-77cb9aae1deb",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "OK",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "d2c3b8b4-2f9f-41b2-8d64-d3ee19cb3f37",
+          "body": "{\n  \"type\": \"\",\n  \"title\": \"\",\n  \"status\": {{faker 'number.int' max=99999}},\n  \"detail\": \"\",\n  \"instance\": \"\",\n  \"errors\": {}\n}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "Bad Request",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "82237414-0bd9-4a33-8dca-1fb1910c47ba",
+          "body": "\"\"",
+          "latency": 0,
+          "statusCode": 422,
+          "label": "Unprocessable Entity",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "10566a96-2929-494c-85fe-4edc48045cf9",
+          "body": "{\n  \"type\": \"\",\n  \"title\": \"\",\n  \"status\": {{faker 'number.int' max=99999}},\n  \"detail\": \"\",\n  \"instance\": \"\"\n}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "Internal Server Error",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "8556cd50-8a38-4617-a50f-11265d0c7d5c",
+      "type": "http",
+      "documentation": "TODO",
+      "method": "post",
+      "endpoint": "movu-api/lift/v1/lift-delivery",
+      "responses": [
+        {
+          "uuid": "4ba842f3-d298-417a-8f2c-97ed0a53e04c",
+          "body": "{\n  \"missionId\": 1600000000000001,\n  \"destination\": \"WH1INBLPD001003006\",\n  \"intendedDelivery\": \"WH1INBLPD001003006\",\n  \"handlingType\": \"Pallet\"\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "OK",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "d562a079-79a1-43c6-9141-34d096518b74",
+          "body": "{\n  \"type\": \"\",\n  \"title\": \"\",\n  \"status\": {{faker 'number.int' max=99999}},\n  \"detail\": \"\",\n  \"instance\": \"\",\n  \"errors\": {}\n}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "Bad Request",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "f12d9cdb-4297-42ef-9103-1432d8235875",
+          "body": "{\n  \"reason\": \"{{oneOf 'Fault' 'Hold'}}\",\n  \"message\": \"\"\n}",
+          "latency": 0,
+          "statusCode": 422,
+          "label": "Unprocessable Entity",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "5b7befae-eec5-4dd2-ac0a-73e17b7f218e",
+          "body": "{\n  \"type\": \"\",\n  \"title\": \"\",\n  \"status\": {{faker 'number.int' max=99999}},\n  \"detail\": \"\",\n  \"instance\": \"\"\n}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "Internal Server Error",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "ae77c398-fbf8-4153-af5e-be540e88543a",
+      "type": "http",
+      "documentation": "TODO",
+      "method": "post",
+      "endpoint": "movu-api/lift/v1/lift-pickup",
+      "responses": [
+        {
+          "uuid": "7ced13d1-85d4-43d1-ba7e-778a13e0b94b",
+          "body": "{\n  \"missionId\": 1600000000000002,\n  \"destination\": \"WH1INBLPD001003007\",\n  \"intendedDelivery\": \"WH1INBLPD001003007\",\n  \"handlingType\": \"Pallet\"\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "OK",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "6068a71e-bc6e-4528-b8b6-9f85d120c03c",
+          "body": "{\n  \"type\": \"\",\n  \"title\": \"\",\n  \"status\": {{faker 'number.int' max=99999}},\n  \"detail\": \"\",\n  \"instance\": \"\",\n  \"errors\": {}\n}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "Bad Request",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "12c012d8-5e43-4af9-a2cc-1a2523acf2d3",
+          "body": "{\n  \"reason\": \"{{oneOf 'Fault' 'Hold'}}\",\n  \"message\": \"\"\n}",
+          "latency": 0,
+          "statusCode": 422,
+          "label": "Unprocessable Entity",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "f81730c8-714b-4a44-bc88-206422f4314c",
+          "body": "{\n  \"type\": \"\",\n  \"title\": \"\",\n  \"status\": {{faker 'number.int' max=99999}},\n  \"detail\": \"\",\n  \"instance\": \"\"\n}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "Internal Server Error",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "e3de75b5-b856-470a-8e5e-3d6059ae9f43",
+      "type": "http",
+      "documentation": "TODO",
+      "method": "post",
+      "endpoint": "movu-api/lift/v1/position-state-changed",
+      "responses": [
+        {
+          "uuid": "0d7a773a-1364-4760-88b6-51a3c219dd2c",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "OK",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "a8d7d38d-9a33-40d2-b654-a8f6e88c5939",
+          "body": "{\n  \"type\": \"\",\n  \"title\": \"\",\n  \"status\": {{faker 'number.int' max=99999}},\n  \"detail\": \"\",\n  \"instance\": \"\",\n  \"errors\": {}\n}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "Bad Request",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "c8ca1ee2-f27a-4698-936c-f022f3f23565",
+          "body": "{\n  \"reason\": \"{{oneOf 'Fault' 'Hold'}}\",\n  \"message\": \"\"\n}",
+          "latency": 0,
+          "statusCode": 422,
+          "label": "Unprocessable Entity",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "dcc700e9-6879-46cb-b461-7a879f19ec73",
+          "body": "{\n  \"type\": \"\",\n  \"title\": \"\",\n  \"status\": {{faker 'number.int' max=99999}},\n  \"detail\": \"\",\n  \"instance\": \"\"\n}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "Internal Server Error",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "622ac0a0-99ef-4220-ab4a-a12355df4c16",
+      "type": "http",
+      "documentation": "TODO",
+      "method": "post",
+      "endpoint": "movu-api/lift/v1/position-status",
+      "responses": [
+        {
+          "uuid": "ed384dc0-9ab0-41cd-9104-cf8ace6a33fa",
+          "body": "{\n  \"disabled\": false,\n  \"barcode\": \"PALLET-1\"\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "OK",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "a881abec-46ae-4dda-9bd4-ec21bde8b079",
+          "body": "{\n  \"type\": \"\",\n  \"title\": \"\",\n  \"status\": {{faker 'number.int' max=99999}},\n  \"detail\": \"\",\n  \"instance\": \"\",\n  \"errors\": {}\n}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "Bad Request",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "f85b6894-c3f6-49ff-818c-3f620a502901",
+          "body": "\"\"",
+          "latency": 0,
+          "statusCode": 422,
+          "label": "Unprocessable Entity",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "b357b678-c0c4-43d9-b920-41d33c151001",
+          "body": "{\n  \"type\": \"\",\n  \"title\": \"\",\n  \"status\": {{faker 'number.int' max=99999}},\n  \"detail\": \"\",\n  \"instance\": \"\"\n}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "Internal Server Error",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "9c1d2eeb-7a0c-4f97-8df4-bf67c7a0800f"
+    },
+    {
+      "type": "route",
+      "uuid": "939bb7d3-7d19-4218-a5db-0093e4adea45"
+    },
+    {
+      "type": "route",
+      "uuid": "63f3e48d-3448-44e0-8ecf-64f3b0090770"
+    },
+    {
+      "type": "route",
+      "uuid": "8fa056f1-1f78-43f9-989b-e5af9a3a92fa"
+    },
+    {
+      "type": "route",
+      "uuid": "af702955-9bcc-47d9-8400-c94d41fec3f3"
+    },
+    {
+      "type": "route",
+      "uuid": "26d9cf63-4116-4bd8-8bbc-059049620b9a"
+    },
+    {
+      "type": "route",
+      "uuid": "bcb9c2c6-14f8-451c-9997-9dbc977ac31c"
+    },
+    {
+      "type": "route",
+      "uuid": "8556cd50-8a38-4617-a50f-11265d0c7d5c"
+    },
+    {
+      "type": "route",
+      "uuid": "ae77c398-fbf8-4153-af5e-be540e88543a"
+    },
+    {
+      "type": "route",
+      "uuid": "e3de75b5-b856-470a-8e5e-3d6059ae9f43"
+    },
+    {
+      "type": "route",
+      "uuid": "622ac0a0-99ef-4220-ab4a-a12355df4c16"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [
+    {
+      "key": "Access-Control-Allow-Origin",
+      "value": "*"
+    },
+    {
+      "key": "Access-Control-Allow-Methods",
+      "value": "GET,POST,PUT,PATCH,DELETE,HEAD,OPTIONS"
+    },
+    {
+      "key": "Access-Control-Allow-Headers",
+      "value": "Content-Type, Origin, Accept, Authorization, Content-Length, X-Requested-With"
+    }
+  ],
+  "proxyReqHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "proxyResHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "data": [],
+  "callbacks": []
+}
