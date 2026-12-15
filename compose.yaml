@@ -4,6 +4,7 @@ services:
     container_name: movu-ignition
     environment:
       ACCEPT_IGNITION_EULA: "Y"
+      TZ: "America/Chicago"
       GATEWAY_ADMIN_USERNAME: ${IGNITION_USERNAME:?Set IGNITION_USERNAME in .env}
       GATEWAY_ADMIN_PASSWORD: ${IGNITION_PASSWORD:?Set IGNITION_PASSWORD in .env}
       IGNITION_EDITION: "standard"
@@ -18,6 +19,8 @@ services:
   movu-mockoon:
     image: mockoon/cli:latest
     container_name: movu-mockoon-server
+    environment:
+      TZ: "America/Chicago"
     ports:
       - "3001:3001"
       - "3006:3006"

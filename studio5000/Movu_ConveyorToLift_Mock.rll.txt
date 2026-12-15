@@ -1,0 +1,203 @@
+Routine: _155_Movu_ConveyorToLift_Mock
+Type: Ladder Diagram
+
+Rung 0
+XIC(Mock_Reset)MOVE(0,Mock_State);
+
+Rung 1
+XIC(Mock_Reset)MOVE(0,Mock_ErrorCode);
+
+Rung 2
+XIC(Mock_Reset)MOVE(0,Mock_StateTime);
+
+Rung 3
+XIC(Mock_Reset)OTE(Lift1Conveyor_ZoneIO.IN.HMI_B_ManualDeletePallet);
+
+Rung 4
+XIO(Mock_Enable)MOVE(0,Mock_State);
+
+Rung 5
+XIO(Mock_Enable)MOVE(0,Mock_ErrorCode);
+
+Rung 6
+XIO(Mock_Enable)MOVE(0,Mock_StateTime);
+
+Rung 7
+XIC(Mock_Enable)XIO(Mock_Reset)[EQ(Mock_State,10),EQ(Mock_State,0)XIC(Mock_Start)XIO(Mock_StartPrevious)]OTE(Lift1Conveyor_ZoneIO.IN.HMI_B_ManualAddPallet);
+
+Rung 8
+XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,0)MOVE(0,Mock_ErrorCode);
+
+Rung 9
+XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,0)MOVE(0,Mock_StateTime);
+
+Rung 10
+XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,0)XIC(Mock_Start)XIO(Mock_StartPrevious)MOVE(10,Mock_State);
+
+Rung 11
+XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,10)ADD(Mock_CycleCount,1,Mock_CycleCount);
+
+Rung 12
+XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,10)MOVE(0,Mock_StateTime);
+
+Rung 13
+XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,10)MOVE(20,Mock_State);
+
+Rung 14
+XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,20)XIO(Lift1Conveyor_ZoneIO.OUT.PalletPresent)ADD(Mock_StateTime,1,Mock_StateTime);
+
+Rung 15
+XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,20)XIC(Lift1Conveyor_ZoneIO.OUT.PalletPresent)MOVE(0,Mock_StateTime);
+
+Rung 16
+XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,20)XIC(Lift1Conveyor_ZoneIO.OUT.PalletPresent)MOVE(30,Mock_State);
+
+Rung 17
+XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,20)GE(Mock_StateTime,Mock_TimeoutScans)MOVE(1,Mock_ErrorCode);
+
+Rung 18
+XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,20)GE(Mock_StateTime,Mock_TimeoutScans)MOVE(900,Mock_State);
+
+Rung 19
+XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,30)EQ(Movu_IL1_LiftOUT.Phase,1)GE(Mock_StateTime,Mock_HandshakeDelayScans)OTE(Movu_IL1_LiftIN.MovedToPosition_Req);
+
+Rung 20
+XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,30)XIC(Lift1Conveyor_ZoneIO.OUT.PalletPresent)ADD(Mock_StateTime,1,Mock_StateTime);
+
+Rung 21
+XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,30)EQ(Movu_IL1_LiftOUT.Phase,2)MOVE(0,Mock_StateTime);
+
+Rung 22
+XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,30)EQ(Movu_IL1_LiftOUT.Phase,2)MOVE(31,Mock_State);
+
+Rung 23
+XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,31)EQ(Mock_StateTime,0)OTE(Lift1Conveyor_ZoneIO.IN.HMI_B_ManualDeletePallet);
+
+Rung 24
+XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,31)OTE(Movu_IL1_LiftIN.LoadReceived_Req);
+
+Rung 25
+XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,31)ADD(Mock_StateTime,1,Mock_StateTime);
+
+Rung 26
+XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,31)GE(Mock_StateTime,Mock_HandshakeDelayScans)MOVE(32,Mock_State);
+
+Rung 27
+XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,32)MOVE(0,Mock_StateTime);
+
+Rung 28
+XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,32)MOVE(33,Mock_State);
+
+Rung 29
+XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,33)OTE(Movu_IL1_LiftIN.MissionDone_Req);
+
+Rung 30
+XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,33)ADD(Mock_StateTime,1,Mock_StateTime);
+
+Rung 31
+XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,33)GE(Mock_StateTime,Mock_HandshakeDelayScans)MOVE(40,Mock_State);
+
+Rung 32
+XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,30)GE(Mock_StateTime,Mock_TimeoutScans)MOVE(2,Mock_ErrorCode);
+
+Rung 33
+XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,30)GE(Mock_StateTime,Mock_TimeoutScans)MOVE(900,Mock_State);
+
+Rung 34
+XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,40)XIC(Mock_AutoCycle)EQ(Movu_IL1_LiftOUT.Phase,0)XIO(Movu_IL1_LiftIN.LoadPresent)MOVE(10,Mock_State);
+
+Rung 35
+XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,40)XIO(Mock_AutoCycle)XIO(Mock_Start)MOVE(0,Mock_State);
+
+Rung 36
+XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,40)OTU(Movu_IL1_LiftIN.MovedToPosition_Req);
+
+Rung 37
+XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,40)OTU(Movu_IL1_LiftIN.LoadReceived_Req);
+
+Rung 38
+XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,40)OTU(Movu_IL1_LiftIN.MissionDone_Req);
+
+Rung 39
+XIC(Mock_Enable)XIO(Mock_Reset)NE(Mock_State,0)NE(Mock_State,10)NE(Mock_State,20)NE(Mock_State,30)NE(Mock_State,31)NE(Mock_State,32)NE(Mock_State,33)NE(Mock_State,40)NE(Mock_State,900)MOVE(99,Mock_ErrorCode);
+
+Rung 40
+XIC(Mock_Enable)XIO(Mock_Reset)NE(Mock_State,0)NE(Mock_State,10)NE(Mock_State,20)NE(Mock_State,30)NE(Mock_State,31)NE(Mock_State,32)NE(Mock_State,33)NE(Mock_State,40)NE(Mock_State,900)MOVE(900,Mock_State);
+
+Rung 41
+XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,10)LE(Mock_State,33)OTE(Mock_Busy);
+
+Rung 42
+XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,40)OTE(Mock_Complete);
+
+Rung 43
+XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,900)OTE(Mock_Error);
+
+Rung 44
+XIC(Mock_Start)OTE(Mock_StartPrevious);
+
+Rung 45
+XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,40)MOVE(8,Movu_IL1_LiftIN.LoadBarcode.LEN);
+
+Rung 46
+XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,40)MOVE(80,Movu_IL1_LiftIN.LoadBarcode.DATA[0]);
+
+Rung 47
+XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,40)MOVE(65,Movu_IL1_LiftIN.LoadBarcode.DATA[1]);
+
+Rung 48
+XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,40)MOVE(76,Movu_IL1_LiftIN.LoadBarcode.DATA[2]);
+
+Rung 49
+XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,40)MOVE(76,Movu_IL1_LiftIN.LoadBarcode.DATA[3]);
+
+Rung 50
+XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,40)MOVE(69,Movu_IL1_LiftIN.LoadBarcode.DATA[4]);
+
+Rung 51
+XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,40)MOVE(84,Movu_IL1_LiftIN.LoadBarcode.DATA[5]);
+
+Rung 52
+XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,40)MOVE(45,Movu_IL1_LiftIN.LoadBarcode.DATA[6]);
+
+Rung 53
+XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,40)MOVE(49,Movu_IL1_LiftIN.LoadBarcode.DATA[7]);
+
+Rung 54
+XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,40)MOVE(8,Movu_IL1_LiftIN.LoadCurrentBarcode.LEN);
+
+Rung 55
+XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,40)MOVE(80,Movu_IL1_LiftIN.LoadCurrentBarcode.DATA[0]);
+
+Rung 56
+XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,40)MOVE(65,Movu_IL1_LiftIN.LoadCurrentBarcode.DATA[1]);
+
+Rung 57
+XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,40)MOVE(76,Movu_IL1_LiftIN.LoadCurrentBarcode.DATA[2]);
+
+Rung 58
+XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,40)MOVE(76,Movu_IL1_LiftIN.LoadCurrentBarcode.DATA[3]);
+
+Rung 59
+XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,40)MOVE(69,Movu_IL1_LiftIN.LoadCurrentBarcode.DATA[4]);
+
+Rung 60
+XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,40)MOVE(84,Movu_IL1_LiftIN.LoadCurrentBarcode.DATA[5]);
+
+Rung 61
+XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,40)MOVE(45,Movu_IL1_LiftIN.LoadCurrentBarcode.DATA[6]);
+
+Rung 62
+XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,40)MOVE(49,Movu_IL1_LiftIN.LoadCurrentBarcode.DATA[7]);
+
+Rung 63
+XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,40)MOVE(1,Movu_IL1_LiftIN.LoadMoved_ReasonCode);
+
+Rung 64
+XIC(Mock_Reset)OTU(Movu_IL1_LiftIN.MovedToPosition_Req);
+
+Rung 65
+XIC(Mock_Reset)OTU(Movu_IL1_LiftIN.LoadReceived_Req);
+
+Rung 66
+XIC(Mock_Reset)OTU(Movu_IL1_LiftIN.MissionDone_Req);
