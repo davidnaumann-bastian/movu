@@ -48,6 +48,8 @@
               <DataValue DataType="DINT" Radix="Decimal" Value="200"/>
             </Data>
           </Tag>
+          <Tag Name="Mock_DeadlineScans" TagType="Base" DataType="DINT" Radix="Decimal"
+               Constant="false" ExternalAccess="Read Only"/>
         </Tags>
         <Routines Use="Context">
           <Routine Use="Target" Name="_155_Movu_ConveyorToLift_Mock" Type="RLL">
@@ -119,16 +121,16 @@
                 <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,20)GE(Mock_StateTime,Mock_TimeoutScans)MOVE(900,Mock_State);]]></Text>
               </Rung>
               <Rung Number="19" Type="N">
-                <Comment>Ignition has requested a move; report position reached when the modeled delay expires.</Comment>
-                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,30)EQ(Movu_IL1_LiftOUT.Phase,1)GE(Mock_StateTime,Mock_HandshakeDelayScans)OTE(Movu_IL1_LiftIN.MovedToPosition_Req);]]></Text>
+                <Comment>Hold the pickup moved-to-position handshake throughout move state.</Comment>
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,30)OTE(Movu_IL1_LiftIN.MovedToPosition_Req);]]></Text>
               </Rung>
               <Rung Number="20" Type="N">
                 <Comment>Count the mocked move time.</Comment>
                 <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,30)XIC(Lift1Conveyor_ZoneIO.OUT.PalletPresent)ADD(Mock_StateTime,1,Mock_StateTime);]]></Text>
               </Rung>
               <Rung Number="21" Type="N">
-                <Comment>Ignition consumed the move handshake and requested load reception.</Comment>
-                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,30)EQ(Movu_IL1_LiftOUT.Phase,2)MOVE(0,Mock_StateTime);]]></Text>
+                <Comment>Compute the receive-hold deadline.</Comment>
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,30)EQ(Movu_IL1_LiftOUT.Phase,2)ADD(Mock_StateTime,Mock_HandshakeDelayScans,Mock_DeadlineScans);]]></Text>
               </Rung>
               <Rung Number="22" Type="N">
                 <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,30)EQ(Movu_IL1_LiftOUT.Phase,2)MOVE(31,Mock_State);]]></Text>
@@ -144,7 +146,7 @@
                 <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,31)ADD(Mock_StateTime,1,Mock_StateTime);]]></Text>
               </Rung>
               <Rung Number="26" Type="N">
-                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,31)GE(Mock_StateTime,Mock_HandshakeDelayScans)MOVE(32,Mock_State);]]></Text>
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,31)GE(Mock_StateTime,Mock_DeadlineScans)MOVE(32,Mock_State);]]></Text>
               </Rung>
               <Rung Number="27" Type="N">
                 <Comment>Reset the timer before holding the mission-done handshake.</Comment>
@@ -171,110 +173,155 @@
                 <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,30)GE(Mock_StateTime,Mock_TimeoutScans)MOVE(900,Mock_State);]]></Text>
               </Rung>
               <Rung Number="34" Type="N">
-                <Comment>Auto-cycle only after delivery has completed and the lift is empty.</Comment>
-                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,40)XIC(Mock_AutoCycle)EQ(Movu_IL1_LiftOUT.Phase,0)XIO(Movu_IL1_LiftIN.LoadPresent)MOVE(10,Mock_State);]]></Text>
+                <Comment>Hold the delivery moved-to-position handshake through delivery move.</Comment>
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,40)OTE(Movu_IL1_LiftIN.MovedToPosition_Req);]]></Text>
               </Rung>
               <Rung Number="35" Type="N">
-                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,40)XIO(Mock_AutoCycle)XIO(Mock_Start)MOVE(0,Mock_State);]]></Text>
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,40)EQ(Movu_IL1_LiftOUT.Phase,3)ADD(Mock_StateTime,Mock_HandshakeDelayScans,Mock_DeadlineScans);]]></Text>
               </Rung>
               <Rung Number="36" Type="N">
-                <Comment>Clear all simulated handshake levels before reporting completion.</Comment>
-                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,40)OTU(Movu_IL1_LiftIN.MovedToPosition_Req);]]></Text>
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,40)EQ(Movu_IL1_LiftOUT.Phase,3)MOVE(41,Mock_State);]]></Text>
               </Rung>
               <Rung Number="37" Type="N">
-                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,40)OTU(Movu_IL1_LiftIN.LoadReceived_Req);]]></Text>
+                <Comment>Delivery load-off: simulate the pallet leaving the lift.</Comment>
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,41)OTE(Movu_IL1_LiftIN.LoadSent_Req);]]></Text>
               </Rung>
               <Rung Number="38" Type="N">
-                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,40)OTU(Movu_IL1_LiftIN.MissionDone_Req);]]></Text>
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,41)OTU(Movu_IL1_LiftIN.LoadPresent);]]></Text>
               </Rung>
               <Rung Number="39" Type="N">
-                <Comment>Any undefined state enters the error state.</Comment>
-                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)NE(Mock_State,0)NE(Mock_State,10)NE(Mock_State,20)NE(Mock_State,30)NE(Mock_State,31)NE(Mock_State,32)NE(Mock_State,33)NE(Mock_State,40)NE(Mock_State,900)MOVE(99,Mock_ErrorCode);]]></Text>
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,41)ADD(Mock_StateTime,1,Mock_StateTime);]]></Text>
               </Rung>
               <Rung Number="40" Type="N">
-                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)NE(Mock_State,0)NE(Mock_State,10)NE(Mock_State,20)NE(Mock_State,30)NE(Mock_State,31)NE(Mock_State,32)NE(Mock_State,33)NE(Mock_State,40)NE(Mock_State,900)MOVE(900,Mock_State);]]></Text>
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,41)GE(Mock_StateTime,Mock_DeadlineScans)ADD(Mock_StateTime,Mock_HandshakeDelayScans,Mock_DeadlineScans);]]></Text>
               </Rung>
               <Rung Number="41" Type="N">
-                <Comment>Busy, complete, and error status indications.</Comment>
-                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,10)LE(Mock_State,33)OTE(Mock_Busy);]]></Text>
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,41)GE(Mock_StateTime,Mock_DeadlineScans)MOVE(42,Mock_State);]]></Text>
               </Rung>
               <Rung Number="42" Type="N">
-                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,40)OTE(Mock_Complete);]]></Text>
+                <Comment>Delivery done: hold the mission-complete handshake.</Comment>
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,42)OTE(Movu_IL1_LiftIN.MissionDone_Req);]]></Text>
               </Rung>
               <Rung Number="43" Type="N">
-                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,900)OTE(Mock_Error);]]></Text>
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,42)ADD(Mock_StateTime,1,Mock_StateTime);]]></Text>
               </Rung>
               <Rung Number="44" Type="N">
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,42)GE(Mock_StateTime,Mock_DeadlineScans)MOVE(50,Mock_State);]]></Text>
+              </Rung>
+              <Rung Number="45" Type="N">
+                <Comment>Auto-cycle only after delivery completed and the lift is empty.</Comment>
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,50)XIC(Mock_AutoCycle)EQ(Movu_IL1_LiftOUT.Phase,0)XIO(Movu_IL1_LiftIN.LoadPresent)MOVE(10,Mock_State);]]></Text>
+              </Rung>
+              <Rung Number="46" Type="N">
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,50)XIO(Mock_AutoCycle)XIO(Mock_Start)MOVE(0,Mock_State);]]></Text>
+              </Rung>
+              <Rung Number="47" Type="N">
+                <Comment>Clear all simulated handshake levels at full cycle completion.</Comment>
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,50)OTU(Movu_IL1_LiftIN.MovedToPosition_Req);]]></Text>
+              </Rung>
+              <Rung Number="48" Type="N">
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,50)OTU(Movu_IL1_LiftIN.LoadReceived_Req);]]></Text>
+              </Rung>
+              <Rung Number="49" Type="N">
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,50)OTU(Movu_IL1_LiftIN.LoadSent_Req);]]></Text>
+              </Rung>
+              <Rung Number="50" Type="N">
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,50)OTU(Movu_IL1_LiftIN.MissionDone_Req);]]></Text>
+              </Rung>
+              <Rung Number="51" Type="N">
+                <Comment>Any undefined state enters the error state.</Comment>
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)NE(Mock_State,0)NE(Mock_State,10)NE(Mock_State,20)NE(Mock_State,30)NE(Mock_State,31)NE(Mock_State,32)NE(Mock_State,33)NE(Mock_State,40)NE(Mock_State,41)NE(Mock_State,42)NE(Mock_State,50)NE(Mock_State,900)MOVE(99,Mock_ErrorCode);]]></Text>
+              </Rung>
+              <Rung Number="52" Type="N">
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)NE(Mock_State,0)NE(Mock_State,10)NE(Mock_State,20)NE(Mock_State,30)NE(Mock_State,31)NE(Mock_State,32)NE(Mock_State,33)NE(Mock_State,40)NE(Mock_State,41)NE(Mock_State,42)NE(Mock_State,50)NE(Mock_State,900)MOVE(900,Mock_State);]]></Text>
+              </Rung>
+              <Rung Number="53" Type="N">
+                <Comment>Busy, complete, and error status indications.</Comment>
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,10)LE(Mock_State,42)OTE(Mock_Busy);]]></Text>
+              </Rung>
+              <Rung Number="54" Type="N">
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,50)OTE(Mock_Complete);]]></Text>
+              </Rung>
+              <Rung Number="55" Type="N">
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)EQ(Mock_State,900)OTE(Mock_Error);]]></Text>
+              </Rung>
+              <Rung Number="56" Type="N">
                 <Comment>Track the start request so the next scan can detect its rising edge.</Comment>
                 <Text><![CDATA[XIC(Mock_Start)OTE(Mock_StartPrevious);]]></Text>
               </Rung>
-              <Rung Number="45" Type="N">
-                <Comment>Keep the simulated load barcode populated for the delivery grant.</Comment>
-                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,40)MOVE(8,Movu_IL1_LiftIN.LoadBarcode.LEN);]]></Text>
-              </Rung>
-              <Rung Number="46" Type="N">
-                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,40)MOVE(80,Movu_IL1_LiftIN.LoadBarcode.DATA[0]);]]></Text>
-              </Rung>
-              <Rung Number="47" Type="N">
-                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,40)MOVE(65,Movu_IL1_LiftIN.LoadBarcode.DATA[1]);]]></Text>
-              </Rung>
-              <Rung Number="48" Type="N">
-                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,40)MOVE(76,Movu_IL1_LiftIN.LoadBarcode.DATA[2]);]]></Text>
-              </Rung>
-              <Rung Number="49" Type="N">
-                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,40)MOVE(76,Movu_IL1_LiftIN.LoadBarcode.DATA[3]);]]></Text>
-              </Rung>
-              <Rung Number="50" Type="N">
-                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,40)MOVE(69,Movu_IL1_LiftIN.LoadBarcode.DATA[4]);]]></Text>
-              </Rung>
-              <Rung Number="51" Type="N">
-                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,40)MOVE(84,Movu_IL1_LiftIN.LoadBarcode.DATA[5]);]]></Text>
-              </Rung>
-              <Rung Number="52" Type="N">
-                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,40)MOVE(45,Movu_IL1_LiftIN.LoadBarcode.DATA[6]);]]></Text>
-              </Rung>
-              <Rung Number="53" Type="N">
-                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,40)MOVE(49,Movu_IL1_LiftIN.LoadBarcode.DATA[7]);]]></Text>
-              </Rung>
-              <Rung Number="54" Type="N">
-                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,40)MOVE(8,Movu_IL1_LiftIN.LoadCurrentBarcode.LEN);]]></Text>
-              </Rung>
-              <Rung Number="55" Type="N">
-                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,40)MOVE(80,Movu_IL1_LiftIN.LoadCurrentBarcode.DATA[0]);]]></Text>
-              </Rung>
-              <Rung Number="56" Type="N">
-                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,40)MOVE(65,Movu_IL1_LiftIN.LoadCurrentBarcode.DATA[1]);]]></Text>
-              </Rung>
               <Rung Number="57" Type="N">
-                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,40)MOVE(76,Movu_IL1_LiftIN.LoadCurrentBarcode.DATA[2]);]]></Text>
+                <Comment>Keep the simulated load barcode populated for the delivery grant.</Comment>
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,43)MOVE(8,Movu_IL1_LiftIN.LoadBarcode.LEN);]]></Text>
               </Rung>
               <Rung Number="58" Type="N">
-                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,40)MOVE(76,Movu_IL1_LiftIN.LoadCurrentBarcode.DATA[3]);]]></Text>
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,43)MOVE(80,Movu_IL1_LiftIN.LoadBarcode.DATA[0]);]]></Text>
               </Rung>
               <Rung Number="59" Type="N">
-                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,40)MOVE(69,Movu_IL1_LiftIN.LoadCurrentBarcode.DATA[4]);]]></Text>
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,43)MOVE(65,Movu_IL1_LiftIN.LoadBarcode.DATA[1]);]]></Text>
               </Rung>
               <Rung Number="60" Type="N">
-                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,40)MOVE(84,Movu_IL1_LiftIN.LoadCurrentBarcode.DATA[5]);]]></Text>
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,43)MOVE(76,Movu_IL1_LiftIN.LoadBarcode.DATA[2]);]]></Text>
               </Rung>
               <Rung Number="61" Type="N">
-                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,40)MOVE(45,Movu_IL1_LiftIN.LoadCurrentBarcode.DATA[6]);]]></Text>
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,43)MOVE(76,Movu_IL1_LiftIN.LoadBarcode.DATA[3]);]]></Text>
               </Rung>
               <Rung Number="62" Type="N">
-                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,40)MOVE(49,Movu_IL1_LiftIN.LoadCurrentBarcode.DATA[7]);]]></Text>
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,43)MOVE(69,Movu_IL1_LiftIN.LoadBarcode.DATA[4]);]]></Text>
               </Rung>
               <Rung Number="63" Type="N">
-                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,40)MOVE(1,Movu_IL1_LiftIN.LoadMoved_ReasonCode);]]></Text>
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,43)MOVE(84,Movu_IL1_LiftIN.LoadBarcode.DATA[5]);]]></Text>
               </Rung>
               <Rung Number="64" Type="N">
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,43)MOVE(45,Movu_IL1_LiftIN.LoadBarcode.DATA[6]);]]></Text>
+              </Rung>
+              <Rung Number="65" Type="N">
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,43)MOVE(49,Movu_IL1_LiftIN.LoadBarcode.DATA[7]);]]></Text>
+              </Rung>
+              <Rung Number="66" Type="N">
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,43)MOVE(8,Movu_IL1_LiftIN.LoadCurrentBarcode.LEN);]]></Text>
+              </Rung>
+              <Rung Number="67" Type="N">
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,43)MOVE(80,Movu_IL1_LiftIN.LoadCurrentBarcode.DATA[0]);]]></Text>
+              </Rung>
+              <Rung Number="68" Type="N">
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,43)MOVE(65,Movu_IL1_LiftIN.LoadCurrentBarcode.DATA[1]);]]></Text>
+              </Rung>
+              <Rung Number="69" Type="N">
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,43)MOVE(76,Movu_IL1_LiftIN.LoadCurrentBarcode.DATA[2]);]]></Text>
+              </Rung>
+              <Rung Number="70" Type="N">
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,43)MOVE(76,Movu_IL1_LiftIN.LoadCurrentBarcode.DATA[3]);]]></Text>
+              </Rung>
+              <Rung Number="71" Type="N">
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,43)MOVE(69,Movu_IL1_LiftIN.LoadCurrentBarcode.DATA[4]);]]></Text>
+              </Rung>
+              <Rung Number="72" Type="N">
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,43)MOVE(84,Movu_IL1_LiftIN.LoadCurrentBarcode.DATA[5]);]]></Text>
+              </Rung>
+              <Rung Number="73" Type="N">
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,43)MOVE(45,Movu_IL1_LiftIN.LoadCurrentBarcode.DATA[6]);]]></Text>
+              </Rung>
+              <Rung Number="74" Type="N">
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,43)MOVE(49,Movu_IL1_LiftIN.LoadCurrentBarcode.DATA[7]);]]></Text>
+              </Rung>
+              <Rung Number="75" Type="N">
+                <Text><![CDATA[XIC(Mock_Enable)XIO(Mock_Reset)GE(Mock_State,31)LE(Mock_State,43)MOVE(1,Movu_IL1_LiftIN.LoadMoved_ReasonCode);]]></Text>
+              </Rung>
+              <Rung Number="76" Type="N">
                 <Comment>Clear simulated handshake levels during reset.</Comment>
                 <Text><![CDATA[XIC(Mock_Reset)OTU(Movu_IL1_LiftIN.MovedToPosition_Req);]]></Text>
               </Rung>
-              <Rung Number="65" Type="N">
+              <Rung Number="77" Type="N">
                 <Text><![CDATA[XIC(Mock_Reset)OTU(Movu_IL1_LiftIN.LoadReceived_Req);]]></Text>
               </Rung>
-              <Rung Number="66" Type="N">
+              <Rung Number="78" Type="N">
+                <Text><![CDATA[XIC(Mock_Reset)OTU(Movu_IL1_LiftIN.LoadSent_Req);]]></Text>
+              </Rung>
+              <Rung Number="79" Type="N">
                 <Text><![CDATA[XIC(Mock_Reset)OTU(Movu_IL1_LiftIN.MissionDone_Req);]]></Text>
+              </Rung>
+              <Rung Number="80" Type="N">
+                <Text><![CDATA[XIC(Mock_Reset)OTU(Mock_StartPrevious);]]></Text>
               </Rung>
             </RLLContent>
           </Routine>

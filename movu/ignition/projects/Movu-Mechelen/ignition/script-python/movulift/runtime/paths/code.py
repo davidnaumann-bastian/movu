@@ -82,7 +82,7 @@ PLC_MOCK_MEMBERS = (
 	"Mock_Enable", "Mock_Start", "Mock_Reset", "Mock_AutoCycle", "Mock_Busy",
 	"Mock_Complete", "Mock_Error", "Mock_State", "Mock_StateTime",
 	"Mock_CycleCount", "Mock_ErrorCode", "Mock_TimeoutScans",
-	"Mock_HandshakeDelayScans")
+	"Mock_HandshakeDelayScans", "Mock_DeadlineScans")
 PLC_MOCK_MISSION_TAGS = {"Lift1": "Movu_IL1_LiftOUT"}
 PLC_MOCK_MISSION_MEMBERS = ("MissionReady", "Busy", "Done", "Error", "Phase")
 

@@ -38,9 +38,13 @@ is in `Movu_ConveyorToLift_Mock.rll.txt`.
    - Phase `1`: `MovedToPosition_Req`
    - Phase `2`: `LoadReceived_Req` and pallet deletion
    -    After the receive hold: `MissionDone_Req`
-6. `Mock_Complete` becomes true after `MissionDone_Req` has been held.
-7. With auto-cycle enabled, the next pallet is not added until the delivery leg
-   has returned to phase `0` and `Movu_IL1_LiftIN.LoadPresent` is false.
+6. The mock stays active for delivery:
+   - Phase `1`: `MovedToPosition_Req`
+   - Phase `3`: clears `LoadPresent` and holds `LoadSent_Req`
+   - after the send hold: `MissionDone_Req`
+7. `Mock_Complete` becomes true after the delivery result is reported.
+8. With auto-cycle enabled, the next pallet is not added until delivery returns
+   to phase `0` and `Movu_IL1_LiftIN.LoadPresent` is false.
 
 `Mock_HandshakeDelayScans` defaults to `200` and controls each handshake hold.
 The pallet-delete command clears conveyor `PalletPresent`; this is the simulated
@@ -54,6 +58,9 @@ pallet never appears, `2` if pickup never removes it, and `99` for an invalid
 state. The routine does not bypass safety; while `Mock_Enable` is true, it
 drives only `MovedToPosition_Req`, `LoadReceived_Req`, and `MissionDone_Req`
 for this bench simulation.
+
+Reset also clears `Mock_StartPrevious`, ensuring an immediate start pulse after
+reset is accepted as a rising edge.
 
 ## Ignition commands
 
